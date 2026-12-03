@@ -24,12 +24,20 @@ export interface Lesson {
   codeSnippet?: string;
 }
 
+export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
+
+export const LEVEL_LABELS: Record<CourseLevel, string> = {
+  beginner: 'مبتدی',
+  intermediate: 'متوسط',
+  advanced: 'پیشرفته',
+};
+
 export interface Course {
   id: string;
   title: string;
   slug: string;
   category: string;
-  level: 'مبتدی' | 'متوسط' | 'پیشرفته';
+  level: CourseLevel;
   description: string;
   coverImage: string;
   totalLessons: number;

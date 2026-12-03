@@ -99,7 +99,7 @@ export default function App() {
           currentPersona={currentPersona}
           isOpen={isAssessmentOpen}
           onClose={() => setIsAssessmentOpen(false)}
-          onCompleteAssessment={() => {
+          onComplete={() => {
             setIsAssessmentOpen(false);
             setActiveTab('dashboard');
           }}

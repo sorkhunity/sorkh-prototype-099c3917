@@ -32,8 +32,8 @@ export const INITIAL_COURSES: Course[] = [
     id: 'course-1',
     title: 'جاوااسکریپت مقدماتی تا پیشرفته',
     slug: 'javascript-mastery',
-    category: 'برنامه‌نویسی وب',
-    level: 'مبتدی',
+    category: 'web_dev',
+    level: 'beginner',
     description: 'یادگیری اصولی جاوااسکریپت از صفر، DOM، ای‌اس‌اکس، توابع پیشرفته و ساخت برنامه‌های تعاملی.',
     coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
     totalLessons: 18,
@@ -46,8 +46,8 @@ export const INITIAL_COURSES: Course[] = [
     id: 'course-2',
     title: 'پایتون و هوش مصنوعی کاربردی',
     slug: 'python-ai',
-    category: 'هوش مصنوعی و داده',
-    level: 'متوسط',
+    category: 'ai_data',
+    level: 'intermediate',
     description: 'آموزش پایتون، کتابخانه‌های داده، یادگیری ماشین و ساخت چت‌بات‌های هوشمند شخصی.',
     coverImage: '/__l5e/assets-v1/1976ccb6-1d2e-4dd1-8031-88f332e16f8a/prototype-finance.jpg',
     totalLessons: 24,
@@ -60,8 +60,8 @@ export const INITIAL_COURSES: Course[] = [
     id: 'course-3',
     title: 'ری‌اکت و نکست‌جی‌اس پیشرفته (React & Next.js)',
     slug: 'react-nextjs',
-    category: 'فرانت‌اند پیشرفته',
-    level: 'پیشرفته',
+    category: 'advanced_frontend',
+    level: 'advanced',
     description: 'تسلط بر رندرینگ سرور ساید، مدیریت استیت پیشرفته، Tailwind CSS و استقرار پروژه‌های سازمانی.',
     coverImage: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
     totalLessons: 20,
@@ -128,14 +128,6 @@ export const INITIAL_LESSONS: Lesson[] = [
 export const PERSONAS = INITIAL_PERSONAS;
 export const COURSES = INITIAL_COURSES;
 export const LESSONS = INITIAL_LESSONS;
-
-export async function initializeDatabase() {
-  return true;
-}
-
-export async function initializeDatabase() {
-  return true;
-}
 
 export async function initializeDatabase() {
   return true;
