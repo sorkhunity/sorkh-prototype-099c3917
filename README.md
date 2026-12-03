@@ -1,2 +1,8 @@
-# sorkh-prototype-099c3917
-عنوان محصول: پلتفرم هوشمند آموزش و یادگی — built with Sorkh.app
+# عنوان محصول: پلتفرم هوشمند آموزش و یادگی
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```
