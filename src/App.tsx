@@ -8,6 +8,7 @@ import { LessonPlayer } from './components/LessonPlayer';
 import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
+import { AssessmentModal } from './components/AssessmentModal';
 import { PersonaId, Persona } from './types';
 
 export default function App() {
@@ -150,6 +151,18 @@ export default function App() {
           isOpen={authModalOpen}
           onClose={() => setAuthModalOpen(false)}
           onLoginSuccess={handleAuthSuccess}
+        />
+      )}
+
+      {/* Assessment Modal */}
+      {isAssessmentOpen && (
+        <AssessmentModal
+          isOpen={isAssessmentOpen}
+          onClose={() => setIsAssessmentOpen(false)}
+          onComplete={(result) => {
+            setIsAssessmentOpen(false);
+            setActiveTab('dashboard');
+          }}
         />
       )}
     </div>
