@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPersona = {}, onSwitchPer
               title="تغییر به کاربر: سارا (کارمند)"
             >
               <img 
-                src="/__l5e/assets-v1/1976ccb6-1d2e-4dd1-8031-88f332e16f8a/prototype-finance.jpg" 
+                src="/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg" 
                 alt="سارا" 
                 className="w-5 h-5 rounded-full object-cover border border-white/40"
               />
