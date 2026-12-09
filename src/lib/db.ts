@@ -31,7 +31,8 @@ export const db = {
   },
   async update(collection: string, id: string, patch: any) {
     const items = await db.list(collection);
-    const updated = items.map((item: any) => item.id === id ? { ...item, ...patch, updated_at: new Date().toISOString() } : item);\n    localStorage.setItem(`kodevra_${collection}`, JSON.stringify(updated));
+    const updated = items.map((item: any) => item.id === id ? { ...item, ...patch, updated_at: new Date().toISOString() } : item);
+    localStorage.setItem(`kodevra_${collection}`, JSON.stringify(updated));
     return updated.find((i: any) => i.id === id);
   }
 };
