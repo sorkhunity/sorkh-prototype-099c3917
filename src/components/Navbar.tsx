@@ -1,3 +1,4 @@
+import OrganizationServices from "./OrganizationServices";
 import React from 'react';
 import { 
   Code2, Sparkles, BookOpen, User, 
@@ -121,7 +122,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPersona = {}, onSwitchPer
         </div>
 
       </div>
-    </header>
+    <OrganizationServices business={"عنوان محصول: پلتفرم هوشمند آموزش و یادگی"} />
+</header>
   );
 };
 
