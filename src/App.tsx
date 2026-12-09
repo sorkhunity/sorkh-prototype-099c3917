@@ -38,7 +38,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#1E1B4B] text-[#F3F4F6] font-sans selection:bg-[#6366F1] selection:text-white flex flex-col">
+    <div className="min-h-dvh bg-[#4B1F74] text-[#F3EEE8] font-sans selection:bg-[#6D3BB8] selection:text-white flex flex-col">
       {/* Top Navbar */}
       <Navbar
         currentPersona={currentPersona}
