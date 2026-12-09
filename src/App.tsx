@@ -6,12 +6,12 @@ import { Dashboard } from './components/Dashboard';
 import { CourseCatalog } from './components/CourseCatalog';
 import { LessonPlayer } from './components/LessonPlayer';
 import { PricingPage } from './components/PricingPage';
-import { AssessmentModal } from './components/AssessmentModal';
+import { AdminDashboard } from './components/AdminDashboard';
 import { PersonaId } from './types';
 
 export default function App() {
   const [currentPersonaId, setCurrentPersonaId] = useState<PersonaId>('ali');
-  const [activeTab, setActiveTab] = useState<string>('landing'); // landing, dashboard, catalog, lesson, pricing
+  const [activeTab, setActiveTab] = useState<string>('landing'); // landing, dashboard, catalog, lesson, pricing, admin
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(true);
@@ -105,20 +105,13 @@ export default function App() {
             onSelectPlan={handleSelectPlan}
           />
         )}
-      </main>
 
-      {/* Assessment Modal */}
-      {isAssessmentOpen && (
-        <AssessmentModal
-          currentPersona={currentPersona}
-          isOpen={isAssessmentOpen}
-          onClose={() => setIsAssessmentOpen(false)}
-          onComplete={() => {
-            setIsAssessmentOpen(false);
-            setActiveTab('dashboard');
-          }}
-        />
-      )}
+        {activeTab === 'admin' && (
+          <AdminDashboard
+            onBack={() => setActiveTab('dashboard')}
+          />
+        )}
+      </main>
 
       {/* Footer */}
       <Footer />
