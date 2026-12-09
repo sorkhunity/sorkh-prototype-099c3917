@@ -3,11 +3,11 @@ import { Persona, Course, Lesson } from '../types';
 export const INITIAL_PERSONAS: Persona[] = [
   {
     id: 'ali',
-    name: 'علی',
-    age: 18,
-    roleTitle: 'دانشجوی علاقه‌مند به ورود به بازار کار',
-    goal: 'ورود سریع به بازار کار فرانت‌اند و رفع گیجی در میان منابع آموزشی',
-    painPoint: 'کمبود وقت و سردرگمی میان هزاران مقاله و ویدئوی پراکنده',
+    name: 'کاربر عزیز',
+    age: 22,
+    roleTitle: 'برنامه‌نویس و توسعه‌دهنده نرم‌افزار',
+    goal: 'یادگیری عمیق و ورود موفق به بازار کار تخصصی',
+    painPoint: 'نیاز به راهنمایی دقیق و رفع ابهامات سریع در کدنویسی',
     avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
     activeCourseId: 'course-1',
     progressPercent: 45,
