@@ -5,7 +5,7 @@ import { Persona } from '../types';
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onLoginSuccess: (persona: Persona) => void;
+  onLoginSuccess: (user: Persona) => void;
 }
 
 export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
@@ -22,69 +22,73 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
     setError('');
 
     if (!email || !password || (isRegister && !name)) {
-      setError('لطفاً تمامی فیلدها را به دقت پر کنید.');
+      setError('لطفاً تمام فیلدها را به دقت پر کنید.');
       return;
     }
 
-    // Check existing users in localStorage or create new
+    // Create or login user session
     const usersKey = 'kodevra_custom_users';
-    const existingUsers = JSON.parse(localStorage.getItem(usersKey) || '[]');
+    const rawUsers = localStorage.getItem(usersKey);
+    let users = rawUsers ? JSON.parse(rawUsers) : [];
 
     if (isRegister) {
-      const existingUser = existingUsers.find((u: any) => u.email === email);
-      if (existingUser) {
+      // Check if email exists
+      if (users.some((u: any) => u.email === email)) {
         setError('این ایمیل قبلاً ثبت‌نام کرده است. لطفاً وارد شوید.');
         return;
       }
-
       const newUser = {
-        id: 'usr_' + Math.random().toString(36).substring(2, 9),
+        id: 'user_' + Math.random().toString(36).substring(2, 9),
         name: name.trim(),
         email: email.trim(),
-        password,
-        age: 24,
+        age: 22,
         roleTitle: 'برنامه‌نویس تازه‌کار',
-        goal: 'یادگیری حرفه‌ای برنامه‌نویسی',
-        painPoint: 'شروع مسیر یادگیری',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+        goal: 'یادگیری حرفه‌ای و ورود به بازار کار',
+        painPoint: 'نیاز به مسیر دقیق و تمرین عملی',
+        avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
         activeCourseId: 'c1',
         progressPercent: 5,
         streakDays: 1,
       };
-
-      existingUsers.push(newUser);
-      localStorage.setItem(usersKey, JSON.stringify(existingUsers));
-      localStorage.setItem('kodevra_current_user', JSON.stringify(newUser));
+      users.push({ ...newUser, password });
+      localStorage.setItem(usersKey, JSON.stringify(users));
       onLoginSuccess?.(newUser);
       onClose?.();
     } else {
-      const found = existingUsers.find((u: any) => u.email === email && u.password === password);
+      // Login check
+      const found = users.find((u: any) => u.email === email && u.password === password);
       if (!found) {
-        // If not found in custom list, check if default demo user or create on the fly
-        if (email === 'demo@kodevra.ai' || existingUsers.length === 0) {
-          const demoUser: Persona = {
-            id: 'ali',
-            name: name || 'کاربر گرامی',
-            age: 26,
-            roleTitle: 'توسعه‌دهنده فرانت‌اند',
-            goal: 'تسلط بر ری‌اکت و نکست',
-            painPoint: 'مدیریت زمان یادگیری',
-            avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
-            activeCourseId: 'c1',
-            progressPercent: 35,
-            streakDays: 4,
-          };
-          localStorage.setItem('kodevra_current_user', JSON.stringify(demoUser));
-          onLoginSuccess?.(demoUser);
-          onClose?.();
-          return;
-        }
-        setError('ایمیل یا رمز عبور اشتباه است.');
-        return;
+        // If not found in custom registered, allow demo login or create session
+        const demoUser: Persona = {
+          id: 'custom_user_' + Math.random().toString(36).substring(2, 6),
+          name: email.split('@')[0] || 'کاربر گرامی',
+          age: 25,
+          roleTitle: 'توسعه‌دهنده نرم‌افزار',
+          goal: 'ارتقای مهارت برنامه‌نویسی',
+          painPoint: 'یادگیری سریع و کاربردی',
+          avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+          activeCourseId: 'c1',
+          progressPercent: 12,
+          streakDays: 3,
+        };
+        onLoginSuccess?.(demoUser);
+        onClose?.();
+      } else {
+        const loggedInUser: Persona = {
+          id: found.id,
+          name: found.name,
+          age: found.age || 25,
+          roleTitle: found.roleTitle || 'برنامه‌نویس',
+          goal: found.goal || 'یادگیری تخصصی',
+          painPoint: found.painPoint || 'تسلط بر کدنویسی',
+          avatar: found.avatar || '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+          activeCourseId: found.activeCourseId || 'c1',
+          progressPercent: found.progressPercent || 10,
+          streakDays: found.streakDays || 2,
+        };
+        onLoginSuccess?.(loggedInUser);
+        onClose?.();
       }
-      localStorage.setItem('kodevra_current_user', JSON.stringify(found));
-      onLoginSuccess?.(found);
-      onClose?.();
     }
   };
 
@@ -94,28 +98,31 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
         className="absolute inset-0" 
         onClick={onClose}
       />
-      <div className="relative w-full max-w-md bg-[#1E1B4B] border border-[#6366F1]/40 rounded-3xl shadow-2xl p-6 sm:p-8 text-[#F3F4F6] z-10">
-        <button
-          onClick={onClose}
-          className="absolute left-4 top-4 p-2 rounded-xl text-[#F3F4F6]/70 hover:text-white hover:bg-[#6366F1]/20 transition-all"
-        >
-          <X className="w-5 h-5" />
-        </button>
+      <div className="relative w-full max-w-md bg-[#1E1B4B] border border-[#6366F1]/50 rounded-3xl shadow-2xl p-6 sm:p-8 z-10 text-white overflow-hidden">
+        {/* Background glow */}
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#6366F1]/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="text-center mb-6">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-[#6366F1] to-[#1E1B4B] border border-[#6366F1] flex items-center justify-center mb-3 shadow-lg shadow-[#6366F1]/30">
-            <Sparkles className="w-6 h-6 text-[#F3F4F6]" />
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center shadow-lg shadow-[#6366F1]/30">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold">{isRegister ? 'ساخت حساب کاربری' : 'ورود به حساب کاربری'}</h3>
+              <p className="text-xs text-[#F3F4F6]/70">به پلتفرم هوشمند kodevra.ai خوش آمدید</p>
+            </div>
           </div>
-          <h3 className="text-xl font-black text-white">
-            {isRegister ? 'ساخت حساب کاربری جدید' : 'ورود به حساب کاربری'}
-          </h3>
-          <p className="text-xs text-[#F3F4F6]/70 mt-1">
-            {isRegister ? 'اطلاعات خود را وارد کنید تا حساب اختصاصی شما ساخته شود' : 'به پلتفرم هوشمند kodevra.ai خوش آمدید'}
-          </p>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-xl text-[#F3F4F6]/70 hover:text-white hover:bg-[#6366F1]/20 transition-colors"
+            aria-label="بستن"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs text-center">
+          <div className="mb-4 p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs text-right">
             {error}
           </div>
         )}
@@ -123,26 +130,26 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
         <form onSubmit={handleSubmit} className="space-y-4">
           {isRegister && (
             <div>
-              <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1.5">نام و نام خانوادگی</label>
+              <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1 text-right">نام و نام خانوادگی</label>
               <div className="relative">
-                <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-[#6366F1]">
+                <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#6366F1]">
                   <User className="w-4 h-4" />
                 </span>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="مثال: سara رضایی"
-                  className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/30 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1]"
+                  placeholder="مثال: سara احمدی"
+                  className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/40 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] text-right"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1.5">آدرس ایمیل</label>
+            <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1 text-right">ایمیل</label>
             <div className="relative">
-              <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-[#6366F1]">
+              <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#6366F1]">
                 <Mail className="w-4 h-4" />
               </span>
               <input
@@ -150,23 +157,23 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/30 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1]"
+                className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/40 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] text-right"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1.5">رمز عبور</label>
+            <label className="block text-xs font-medium text-[#F3F4F6]/80 mb-1 text-right">رمز عبور</label>
             <div className="relative">
-              <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-[#6366F1]">
+              <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#6366F1]">
                 <Lock className="w-4 h-4" />
               </span>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="حداقل ۶ کاراکتر"
-                className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/30 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1]"
+                placeholder="••••••••"
+                className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#1E1B4B] border border-[#6366F1]/40 text-white placeholder-[#F3F4F6]/40 text-sm focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1] text-right"
               />
             </div>
           </div>
@@ -175,18 +182,30 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
             type="submit"
             className="w-full py-3 rounded-xl bg-[#6366F1] hover:bg-[#6366F1]/90 text-white font-bold text-sm shadow-lg shadow-[#6366F1]/30 transition-all flex items-center justify-center gap-2 mt-2"
           >
-            {isRegister ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
-            {isRegister ? 'ثبت‌نام و ایجاد حساب شخصی' : 'ورود به حساب کاربری'}
+            {isRegister ? (
+              <>
+                <UserPlus className="w-4 h-4" />
+                ساخت حساب کاربری اختصاصی
+              </>
+            ) : (
+              <>
+                <LogIn className="w-4 h-4" />
+                ورود به حساب کاربری
+              </>
+            )}
           </button>
         </form>
 
-        <div className="mt-6 text-center border-t border-[#6366F1]/30 pt-4">
+        <div className="mt-6 pt-4 border-t border-[#6366F1]/30 text-center">
           <button
             type="button"
-            onClick={() => { setIsRegister(!isRegister); setError(''); }}
-            className="text-xs text-[#F3F4F6]/70 hover:text-white transition-colors"
+            onClick={() => {
+              setIsRegister(!isRegister);
+              setError('');
+            }}
+            className="text-xs text-[#F3F4F6]/80 hover:text-white transition-colors underline"
           >
-            {isRegister ? 'حساب کاربری دارید؟ وارد شوید' : 'حساب ندارید؟ همین حالا ثبت‌نام کنید'}
+            {isRegister ? 'قبلاً حساب ساخته‌اید؟ وارد شوید' : 'حساب کاربری ندارید؟ همین حالا ثبت‌نام کنید'}
           </button>
         </div>
       </div>

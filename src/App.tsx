@@ -7,7 +7,8 @@ import { CourseCatalog } from './components/CourseCatalog';
 import { LessonPlayer } from './components/LessonPlayer';
 import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
-import { PersonaId } from './types';
+import { AuthModal } from './components/AuthModal';
+import { PersonaId, Persona } from './types';
 
 export default function App() {
   const [currentPersonaId, setCurrentPersonaId] = useState<PersonaId>('ali');
@@ -15,11 +16,29 @@ export default function App() {
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
+  const [customUser, setCustomUser] = useState<Persona | null>(() => {
+    try {
+      const saved = localStorage.getItem('kodevra_custom_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
 
-  const currentPersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
+  const basePersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
+  const currentPersona = customUser || basePersona;
   const activeCourse = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
 
+  useEffect(() => {
+    if (customUser) {
+      setIsLoggedIn(true);
+    }
+  }, [customUser]);
+
   const handlePersonaSwitch = (id: PersonaId) => {
+    setCustomUser(null);
+    localStorage.removeItem('kodevra_custom_user');
     setCurrentPersonaId(id);
     const target = PERSONAS.find(p => p.id === id);
     if (target) {
@@ -39,12 +58,21 @@ export default function App() {
   };
 
   const handleLoginClick = () => {
+    setAuthModalOpen(true);
+  };
+
+  const handleAuthSuccess = (newUser: Persona) => {
+    setCustomUser(newUser);
+    localStorage.setItem('kodevra_custom_user', JSON.stringify(newUser));
     setIsLoggedIn(true);
+    setAuthModalOpen(false);
     setActiveTab('dashboard');
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
+    setCustomUser(null);
+    localStorage.removeItem('kodevra_custom_user');
     setActiveTab('landing');
   };
 
@@ -115,6 +143,15 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Auth Modal for custom user signup/login */}
+      {authModalOpen && (
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      )}
     </div>
   );
 }
