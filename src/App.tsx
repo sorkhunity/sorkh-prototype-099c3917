@@ -14,7 +14,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('landing'); // landing, dashboard, catalog, lesson, pricing, admin
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(true);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   const currentPersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
   const activeCourse = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
