@@ -14,10 +14,10 @@ const ASSESSMENT_QUESTIONS = [
     id: 1,
     question: 'کدام حوزه برنامه‌نویسی و فناوری بیشتر برای شما جذاب است؟',
     options: [
+      { label: 'برنامه‌نویسی پیشرفته با #C (سی‌شارپ) و دات‌نت', track: 'csharp', level: 'mid' },
       { label: 'فرانت‌اند و طراحی رابط کاربری (React / Next.js / UI)', track: 'frontend', level: 'junior' },
-      { label: 'بک‌اند، هوش مصنوعی و داده (Python / AI / APIs)', track: 'ai', level: 'mid' },
+      { label: 'هوش مصنوعی، بک‌اند و داده (Python / AI / APIs)', track: 'ai', level: 'mid' },
       { label: 'توسعه اپلیکیشن موبایل (Flutter / React Native)', track: 'mobile', level: 'junior' },
-      { label: 'شروع از صفر و یادگیری مبانی پایه کدنویسی', track: 'fundamentals', level: 'beginner' },
     ],
   },
   {
