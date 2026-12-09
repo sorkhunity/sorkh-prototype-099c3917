@@ -1,267 +1,273 @@
-import OrganizationServices from "./OrganizationServices";
 import React, { useState } from 'react';
-import { Terminal, Sparkles, Crown, LogIn, User, Lock, Mail, X } from 'lucide-react';
-import { Persona } from '../types';
+import { Persona, PersonaId } from '../types';
+import { Sparkles, BookOpen, GraduationCap, CreditCard, LayoutDashboard, Menu, X, LogIn, LogOut, User as UserIcon } from 'lucide-react';
+import { OrganizationServices } from './OrganizationServices';
 
 interface NavbarProps {
   currentPersona: Persona;
-  onSwitchPersona: (personaId: 'ali' | 'sara') => void;
+  onSwitchPersona: (id: PersonaId) => void;
   activeTab: string;
   onTabChange: (tab: string) => void;
   onOpenAssessment: () => void;
+  isLoggedIn: boolean;
+  onLoginClick: () => void;
+  onLogout: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPersona = {}, onSwitchPersona, activeTab, onTabChange, onOpenAssessment }) => {
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-
-  const handleLoginSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !password) return;
-    setIsLoggedIn(true);
-    setIsLoginModalOpen(false);
-    // Switch to ali or sara based on email for realistic demo
-    if (email.includes('sara')) {
-      onSwitchPersona?.('sara');
-    } else {
-      onSwitchPersona?.('ali');
-    }
-    onTabChange?.('dashboard');
-  };
+export function Navbar({ currentPersona = {}, onSwitchPersona, activeTab, onTabChange, onOpenAssessment, isLoggedIn, onLoginClick, onLogout }: NavbarProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   return (
-    <>
-      <header className="sticky top-0 z-50 bg-[#1E1B4B]/95 backdrop-blur-md border-b border-[#6366F1]/30 text-[#F3F4F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          
-          {/* Brand Logo */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => onTabChange?.('dashboard')}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#6366F1] to-indigo-500 flex items-center justify-center shadow-lg shadow-[#6366F1]/30">
-              <Terminal className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-black text-xl tracking-tight bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent">
-                  kodevra
-                </span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#6366F1] text-white">
-                  ai
-                </span>
-              </div>
-              <p className="text-[10px] text-indigo-300 font-medium">پلتفرم هوشمند یادگیری برنامه‌نویسی</p>
-            </div>
+    <header className="sticky top-0 z-40 bg-[#1E1B4B]/95 backdrop-blur-md border-b border-[#6366F1]/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        {/* Brand Logo */}
+        <div 
+          onClick={() => { onTabChange?.('landing'); setMobileMenuOpen(false); }}
+          className="flex items-center gap-3 cursor-pointer group"
+        >
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#6366F1] to-[#1E1B4B] border border-[#6366F1] flex items-center justify-center shadow-lg shadow-[#6366F1]/25 group-hover:scale-105 transition-transform">
+            <Sparkles className="w-6 h-6 text-[#F3F4F6]" />
           </div>
+          <div>
+            <span className="text-2xl font-black tracking-tight text-white flex items-center gap-1">
+              kodevra<span className="text-[#6366F1]">.ai</span>
+            </span>
+            <span className="text-xs text-[#F3F4F6]/70 block">پلتفرم هوشمند یادگیری برنامه‌نویسی</span>
+          </div>
+        </div>
 
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#6366F1]/10 p-1 rounded-xl border border-[#6366F1]/30">
-            <button
-              onClick={() => onTabChange?.('dashboard')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'dashboard'
-                  ? 'bg-[#6366F1] text-white shadow-md'
-                  : 'text-indigo-200 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              داشبورد من
-            </button>
-            <button
-              onClick={() => onTabChange?.('catalog')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'catalog'
-                  ? 'bg-[#6366F1] text-white shadow-md'
-                  : 'text-indigo-200 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              کاتالوگ دوره‌ها
-            </button>
-            <button
-              onClick={() => onTabChange?.('pricing')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                activeTab === 'pricing'
-                  ? 'bg-[#6366F1] text-white shadow-md'
-                  : 'text-indigo-200 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Crown className="w-4 h-4 text-amber-400" />
-              تعرفه اشتراک
-            </button>
-          </nav>
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-2">
+          <button
+            onClick={() => onTabChange?.('landing')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              activeTab === 'landing'
+                ? 'bg-[#6366F1] text-white shadow-md shadow-[#6366F1]/30'
+                : 'text-[#F3F4F6]/80 hover:text-white hover:bg-[#6366F1]/20'
+            }`}
+          >
+            صفحه اصلی
+          </button>
+          
+          <button
+            onClick={() => onTabChange?.('catalog')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
+              activeTab === 'catalog' || activeTab === 'lesson'
+                ? 'bg-[#6366F1] text-white shadow-md shadow-[#6366F1]/30'
+                : 'text-[#F3F4F6]/80 hover:text-white hover:bg-[#6366F1]/20'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            کاتالوگ دوره‌ها
+          </button>
 
-          {/* Right side: Assessment & Login / User Dashboard */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={onOpenAssessment}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-xs font-semibold text-indigo-200 transition"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              تست هوشمند تعیین سطح
-            </button>
+          <button
+            onClick={() => onTabChange?.('pricing')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
+              activeTab === 'pricing'
+                ? 'bg-[#6366F1] text-white shadow-md shadow-[#6366F1]/30'
+                : 'text-[#F3F4F6]/80 hover:text-white hover:bg-[#6366F1]/20'
+            }`}
+          >
+            <CreditCard className="w-4 h-4" />
+            تعرفه‌ها و اشتراک
+          </button>
+        </nav>
 
-            {isLoggedIn ? (
-              <div 
-                onClick={() => onTabChange?.('dashboard')}
-                className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/40 hover:bg-[#6366F1]/30 cursor-pointer transition"
-                title="مشاهده داشبورد اختصاصی"
+        {/* Action Area: Auth state vs Dashboard */}
+        <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={onOpenAssessment}
+            className="px-4 py-2 rounded-xl text-sm font-semibold border border-[#6366F1] text-[#F3F4F6] hover:bg-[#6366F1]/20 transition-all flex items-center gap-2"
+          >
+            <GraduationCap className="w-4 h-4 text-[#F3F4F6]" />
+            تعیین سطح هوشمند
+          </button>
+
+          {isLoggedIn ? (
+            <div className="relative">
+              <button
+                onClick={() => setUserMenuOpen(!userMenuOpen)}
+                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/40 hover:bg-[#6366F1]/30 transition-all text-right"
               >
-                <img 
-                  src={currentPersona.avatar} 
-                  alt={currentPersona.name} 
-                  className="w-7 h-7 rounded-full object-cover border-2 border-indigo-400"
-                />
-                <div className="hidden sm:block text-start">
-                  <div className="text-xs font-bold text-white flex items-center gap-1">
-                    {currentPersona.name}
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-                  </div>
-                  <div className="text-[10px] text-indigo-300 truncate max-w-[100px]">{currentPersona.roleTitle}</div>
+                <div className="w-9 h-9 rounded-full bg-[#6366F1] flex items-center justify-center text-white font-bold text-sm shadow">
+                  <UserIcon className="w-5 h-5" />
                 </div>
+                <div>
+                  <span className="block text-sm font-bold text-white leading-none">{currentPersona.name}</span>
+                  <span className="block text-[10px] text-[#F3F4F6]/70 mt-1">حساب کاربری فعال</span>
+                </div>
+              </button>
+
+              {userMenuOpen && (
+                <div className="absolute left-0 mt-2 w-56 rounded-2xl bg-[#1E1B4B] border border-[#6366F1]/40 shadow-2xl py-2 z-50">
+                  <button
+                    onClick={() => {
+                      onTabChange?.('dashboard');
+                      setUserMenuOpen(false);
+                    }}
+                    className="w-full text-right px-4 py-2.5 text-sm text-white hover:bg-[#6366F1]/30 flex items-center gap-3 transition-colors"
+                  >
+                    <LayoutDashboard className="w-4 h-4 text-[#F3F4F6]" />
+                    داشبورد شخصی
+                  </button>
+                  <div className="border-t border-[#6366F1]/30 my-1"></div>
+                  <button
+                    onClick={() => {
+                      onLogout?.();
+                      setUserMenuOpen(false);
+                    }}
+                    className="w-full text-right px-4 py-2.5 text-sm text-red-400 hover:bg-red-500/10 flex items-center gap-3 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    خروج از حساب
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              onClick={onLoginClick}
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#1E1B4B] hover:bg-white transition-all shadow-lg shadow-white/10 flex items-center gap-2"
+            >
+              <LogIn className="w-4 h-4" />
+              ورود / ثبت‌نام
+            </button>
+          )}
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-xl text-[#F3F4F6] hover:bg-[#6366F1]/20"
+            aria-label="منوی موبایل"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#1E1B4B] border-b border-[#6366F1]/40 px-4 pt-3 pb-6 space-y-3">
+          <button
+            onClick={() => { onTabChange?.('landing'); setMobileMenuOpen(false); }}
+            className={`w-full text-right px-4 py-3 rounded-xl text-sm font-medium ${
+              activeTab === 'landing' ? 'bg-[#6366F1] text-white' : 'text-[#F3F4F6] hover:bg-[#6366F1]/20'
+            }`}
+          >
+            صفحه اصلی
+          </button>
+          <button
+            onClick={() => { onTabChange?.('catalog'); setMobileMenuOpen(false); }}
+            className={`w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 ${
+              activeTab === 'catalog' ? 'bg-[#6366F1] text-white' : 'text-[#F3F4F6] hover:bg-[#6366F1]/20'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            کاتالوگ دوره‌ها
+          </button>
+          <button
+            onClick={() => { onTabChange?.('pricing'); setMobileMenuOpen(false); }}
+            className={`w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 ${
+              activeTab === 'pricing' ? 'bg-[#6366F1] text-white' : 'text-[#F3F4F6] hover:bg-[#6366F1]/20'
+            }`}
+          >
+            <CreditCard className="w-4 h-4" />
+            تعرفه‌ها و اشتراک
+          </button>
+          <button
+            onClick={() => { onOpenAssessment?.(); setMobileMenuOpen(false); }}
+            className={`w-full text-right px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 text-[#F3F4F6] bg-[#6366F1]/20 border border-[#6366F1]/40`}
+          >
+            <GraduationCap className="w-4 h-4" />
+            تعیین سطح هوشمند
+          </button>
+
+          <div className="pt-2 border-t border-[#6366F1]/30">
+            {isLoggedIn ? (
+              <div className="space-y-2">
+                <div className="px-4 py-2 flex items-center gap-3 bg-[#6366F1]/20 rounded-xl">
+                  <UserIcon className="w-5 h-5 text-[#F3F4F6]" />
+                  <span className="text-sm font-bold text-white">{currentPersona.name}</span>
+                </div>
+                <button
+                  onClick={() => { onTabChange?.('dashboard'); setMobileMenuOpen(false); }}
+                  className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium bg-[#6366F1] text-white flex items-center gap-3"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  داشبورد شخصی
+                </button>
+                <button
+                  onClick={() => { onLogout?.(); setMobileMenuOpen(false); }}
+                  className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-red-400 bg-red-500/10 flex items-center gap-3"
+                >
+                  <LogOut className="w-4 h-4" />
+                  خروج از حساب
+                </button>
               </div>
             ) : (
               <button
-                onClick={() => setIsLoginModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-bold shadow-lg shadow-[#6366F1]/30 transition"
+                onClick={() => { onLoginClick?.(); setMobileMenuOpen(false); }}
+                className="w-full text-center px-4 py-3 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#1E1B4B] flex items-center justify-center gap-2 shadow-md"
               >
                 <LogIn className="w-4 h-4" />
-                <span>ورود به حساب</span>
+                ورود / ثبت‌نام
               </button>
             )}
           </div>
-
-        </div>
-      <OrganizationServices />
-</header>
-
-      {/* Login Modal */}
-      {isLoginModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#1E1B4B] border border-[#6366F1]/40 w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
-            <button
-              onClick={() => setIsLoginModalOpen(false)}
-              className="absolute top-4 left-4 p-1 rounded-lg text-indigo-300 hover:text-white hover:bg-white/10 transition"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#6366F1] to-indigo-500 flex items-center justify-center shadow-lg">
-                <LogIn className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">ورود به پلتفرم kodevra.ai</h3>
-                <p className="text-xs text-indigo-300">ایمیل و رمز عبور خود را وارد کنید تا به داشبورد شخصی‌سازی شده دسترسی پیدا کنید</p>
-              </div>
-            </div>
-
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-indigo-200 mb-1.5">ایمیل سازمانی یا شخصی</label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-indigo-400">
-                    <Mail className="w-4 h-4" />
-                  </span>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="example@kodevra.ai"
-                    className="w-full bg-[#1E1B4B] border border-[#6366F1]/40 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-indigo-400/50 focus:outline-none focus:border-[#6366F1] focus:ring-2 focus:ring-[#6366F1]/30 transition"
-                  />
-                </div>
-                <p className="text-[10px] text-indigo-300/70 mt-1">پیشنهاد: ali@kodevra.ai یا sara@kodevra.ai</p>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-indigo-200 mb-1.5">رمز عبور</label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-indigo-400">
-                    <Lock className="w-4 h-4" />
-                  </span>
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full bg-[#1E1B4B] border border-[#6366F1]/40 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-indigo-400/50 focus:outline-none focus:border-[#6366F1] focus:ring-2 focus:ring-[#6366F1]/30 transition"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white font-bold text-sm shadow-lg shadow-[#6366F1]/40 transition flex items-center justify-center gap-2 mt-2"
-              >
-                <span>ورود به داشبورد من</span>
-                <Terminal className="w-4 h-4" />
-              </button>
-            </form>
-
-            <div className="mt-6 text-center border-t border-[#6366F1]/20 pt-4">
-              <p className="text-xs text-indigo-300">
-                حساب کاربری ندارید؟{' '}
-                <button 
-                  onClick={() => {
-                    setIsLoginModalOpen(false);
-                    onOpenAssessment?.();
-                  }}
-                  className="text-white font-bold hover:underline"
-                >
-                  با تست تعیین سطح شروع کنید
-                </button>
-              </p>
-            </div>
-          </div>
         </div>
       )}
-    </>
+    </header>
   );
-};
+}
 
-export const Footer: React.FC = () => {
+export function Footer() {
   return (
-    <footer className="bg-[#1E1B4B] border-t border-[#6366F1]/20 text-[#F3F4F6] py-12 mt-20">
+    <footer className="bg-[#1E1B4B] border-t border-[#6366F1]/30 text-[#F3F4F6]/70 py-12 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-[#6366F1] flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white font-bold shadow-md">
+              <Sparkles className="w-5 h-5" />
             </div>
-            <span className="font-bold text-lg text-white">kodevra.ai</span>
+            <span className="text-xl font-bold text-white">kodevra<span className="text-[#6366F1]">.ai</span></span>
           </div>
-          <p className="text-sm text-indigo-200/80 leading-relaxed">
-            پلتفرم هوشمند آموزش برنامه‌نویسی با مسیر یادگیری شخصی‌سازی شده و دستیار رفع باگ تخصصی زبان فارسی.
+          <p className="text-sm text-[#F3F4F6]/80 leading-relaxed mb-4">
+            پلتفرم هوشمند آموزش برنامه‌نویسی با مسیر شخصی‌سازی شده، دستیار رفع باگ هوش مصنوعی و پروژه‌های واقعی بازار کار.
           </p>
         </div>
+
         <div>
-          <h4 className="font-bold text-sm text-white mb-3">مسیرهای یادگیری</h4>
-          <ul className="space-y-2 text-sm text-indigo-200/70">
-            <li className="hover:text-white cursor-pointer transition">جاوااسکریپت و فرانت‌اند</li>
-            <li className="hover:text-white cursor-pointer transition">پایتون و هوش مصنوعی</li>
-            <li className="hover:text-white cursor-pointer transition">ری‌اکت و نکست‌جی‌اس</li>
-            <li className="hover:text-white cursor-pointer transition">طراحی UI/UX پیشرفته</li>
+          <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">مسیرهای یادگیری</h4>
+          <ul className="space-y-2 text-sm">
+            <li><a href="#catalog" className="hover:text-white transition-colors">جاوااسکریپت و فرانت‌اند</a></li>
+            <li><a href="#catalog" className="hover:text-white transition-colors">پایتون و هوش مصنوعی</a></li>
+            <li><a href="#catalog" className="hover:text-white transition-colors">ری‌اکت و نکست‌جی‌اس</a></li>
+            <li><a href="#catalog" className="hover:text-white transition-colors">طراحی الگوریتم و ساختمان داده</a></li>
           </ul>
         </div>
+
         <div>
-          <h4 className="font-bold text-sm text-white mb-3">ابزارهای هوشمند</h4>
-          <ul className="space-y-2 text-sm text-indigo-200/70">
-            <li className="hover:text-white cursor-pointer transition">تست تعیین سطح هوشمند</li>
-            <li className="hover:text-white cursor-pointer transition">دستیار رفع خطای فارسی</li>
-            <li className="hover:text-white cursor-pointer transition">کدریویو اتوماتیک هوش مصنوعی</li>
-            <li className="hover:text-white cursor-pointer transition">نقشه راه پویا</li>
+          <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">ابزارهای هوشمند</h4>
+          <ul className="space-y-2 text-sm">
+            <li><a href="#assessment" className="hover:text-white transition-colors">تعیین سطح آنلاین</a></li>
+            <li><a href="#assistant" className="hover:text-white transition-colors">دستیار رفع باگ ۲۴ ساعته</a></li>
+            <li><a href="#review" className="hover:text-white transition-colors">کدریویو هوشمند</a></li>
+            <li><a href="#pricing" className="hover:text-white transition-colors">تعرفه‌ها و اشتراک‌ها</a></li>
           </ul>
         </div>
+
         <div>
-          <h4 className="font-bold text-sm text-white mb-3">ارتباط با ما</h4>
-          <p className="text-sm text-indigo-200/70 mb-3">تهران، خیابان دانشگاه، مرکز نوآوری kodevra</p>
-          <p className="text-sm text-indigo-200/70">پشتیبانی ۲۴ ساعته تلگرام: @kodevra_support</p>
+          <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">سازمان‌ها و کسب‌وکارها</h4>
+          <OrganizationServices />
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#6366F1]/20 mt-8 pt-6 text-center text-xs text-indigo-300">
-        تمامی حقوق برای پلتفرم هوشمند آموزش برنامه‌نویسی kodevra.ai محفوظ است. © ۱۴۰۳
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-[#6366F1]/20 text-center text-xs text-[#F3F4F6]/50">
+        © تمامی حقوق برای پلتفرم هوشمند kodevra.ai محفوظ است. طراحی شده با هوش مصنوعی برای نسل آینده برنامه‌نویسان.
       </div>
     </footer>
   );
-};
+}

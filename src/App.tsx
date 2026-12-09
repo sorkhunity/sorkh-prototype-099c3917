@@ -14,6 +14,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('landing'); // landing, dashboard, catalog, lesson, pricing
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(true);
 
   const currentPersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
   const activeCourse = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
@@ -37,6 +38,16 @@ export default function App() {
     setActiveTab('dashboard');
   };
 
+  const handleLoginClick = () => {
+    setIsLoggedIn(true);
+    setActiveTab('dashboard');
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setActiveTab('landing');
+  };
+
   return (
     <div className="min-h-dvh bg-[#1E1B4B] text-[#F3F4F6] font-sans selection:bg-[#6366F1] selection:text-white flex flex-col">
       {/* Top Navbar */}
@@ -49,6 +60,9 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenAssessment={() => setIsAssessmentOpen(true)}
+        isLoggedIn={isLoggedIn}
+        onLoginClick={handleLoginClick}
+        onLogout={handleLogout}
       />
 
       {/* Main Content Area */}

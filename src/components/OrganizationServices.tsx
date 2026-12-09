@@ -98,3 +98,5 @@ export default function OrganizationServices({ business = "", className = "" }: 
     </dialog>, document.body)}
   </>;
 }
+
+export { OrganizationServices };
