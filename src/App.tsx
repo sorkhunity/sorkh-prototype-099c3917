@@ -149,7 +149,7 @@ export default function App() {
         <AuthModal
           isOpen={authModalOpen}
           onClose={() => setAuthModalOpen(false)}
-          onSuccess={handleAuthSuccess}
+          onLoginSuccess={handleAuthSuccess}
         />
       )}
     </div>
