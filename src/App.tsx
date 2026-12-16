@@ -10,12 +10,12 @@ import { LessonPlayer } from './components/LessonPlayer';
 import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
-import { AssessmentModal } from './components/AssessmentModal';
+import AiMentorPage from './components/AiMentorPage';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>(() => {
     const hash = window.location.hash.replace('#', '');
-    return ['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin'].includes(hash) ? hash : 'landing';
+    return ['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin', 'ai-mentor'].includes(hash) ? hash : 'landing';
   });
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
@@ -47,7 +47,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin'].includes(hash)) {
+      if (['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin', 'ai-mentor'].includes(hash)) {
         setActiveTab(hash);
       }
     };
@@ -168,6 +168,13 @@ export default function App() {
 
         {activeTab === 'admin' && (
           <AdminDashboard
+            onBack={() => changeTab('dashboard')}
+          />
+        )}
+
+        {activeTab === 'ai-mentor' && (
+          <AiMentorPage
+            user={customUser || DEFAULT_USER}
             onBack={() => changeTab('dashboard')}
           />
         )}
