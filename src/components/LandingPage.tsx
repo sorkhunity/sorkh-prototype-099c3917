@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ArrowRight, Play, CheckCircle2, Code2, ShieldCheck, Terminal, Cpu, Award } from 'lucide-react';
+import { Sparkles, ArrowRight, Terminal, Cpu, Award, CheckCircle2, Layers, BookOpen, TrendingUp } from 'lucide-react';
 import { Persona } from '../types';
 
 interface LandingPageProps {
@@ -8,104 +8,85 @@ interface LandingPageProps {
   onExploreCourses: () => void;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ currentPersona = {}, onStartAssessment, onExploreCourses }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ currentPersona, onStartAssessment, onExploreCourses }) => {
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-20 pb-20">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/40 via-transparent to-transparent pointer-events-none rounded-3xl" />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          {/* Left Text Content */}
-          <div className="lg:col-span-7 space-y-6 text-start">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-indigo-900/60 border border-[#6366F1]/40 text-indigo-200 text-xs font-bold shadow-lg">
-              <Sparkles className="w-4 h-4 text-[#F3F4F6] animate-pulse" />
-              <span>پلتفرم هوشمند آموزش برنامه‌نویسی با AI</span>
+      <section className="relative overflow-hidden pt-12 lg:pt-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-8 text-start">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold shadow-inner">
+              <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
+              <span>پلتفرم هوشمند آموزش برنامه‌نویسی KODEVRA.AI</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
-              برنامه‌نویسی رو با مسیر خودت یاد بگیر!
-            </h1>
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                «برنامه‌نویسی رو با مسیر خودت <span className="text-[#6366F1] underline decoration-[#6366F1]/50 underline-offset-8">یاد بگیر!</span>»
+              </h1>
+              <p className="text-base sm:text-lg text-indigo-200 leading-relaxed max-w-2xl">
+                «KODEVRA سطح تو رو می‌شناسه، مسیر یادگیری اختصاصی می‌سازه و با هوش مصنوعی تا ساخت اولین پروژه واقعی همراهته.»
+              </p>
+            </div>
 
-            <p className="text-base sm:text-lg text-indigo-200 leading-relaxed max-w-2xl font-medium">
-              KODEVRA سطح تو رو می‌شناسه، مسیر یادگیری اختصاصی می‌سازه و با هوش مصنوعی تا ساخت اولین پروژه واقعی همراهته.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap gap-4 pt-2">
               <button
                 onClick={onStartAssessment}
-                className="px-8 py-4 rounded-2xl bg-[#F3F4F6] text-[#1E1B4B] hover:bg-white font-black text-base shadow-2xl shadow-indigo-900/50 transition flex items-center gap-3 group"
+                className="px-8 py-4 rounded-2xl bg-[#6366F1] hover:bg-indigo-600 text-white font-black text-base shadow-xl shadow-[#6366F1]/40 hover:scale-105 transition flex items-center gap-3"
               >
-                <span>شروع رایگان</span>
-                <ArrowRight className="w-5 h-5 rotate-180 group-hover:-translate-x-1 transition" />
+                <span>شروع رایگان و تعیین سطح</span>
+                <ArrowRight className="w-5 h-5 rotate-180" />
               </button>
-
               <button
                 onClick={onExploreCourses}
-                className="px-8 py-4 rounded-2xl bg-indigo-900/60 hover:bg-indigo-900 border border-[#6366F1]/50 text-white font-bold text-base transition flex items-center gap-2"
+                className="px-8 py-4 rounded-2xl bg-indigo-950/80 hover:bg-indigo-900 border border-[#6366F1]/40 text-white font-bold text-base transition flex items-center gap-2"
               >
-                <Play className="w-4 h-4 fill-white" />
                 <span>آشنایی با امکانات</span>
               </button>
             </div>
 
-            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#6366F1]/30 max-w-lg">
-              <div>
-                <p className="text-2xl font-black text-white">+۱۵,۰۰۰</p>
-                <p className="text-xs text-indigo-300">دانشجوی فعال</p>
+            <div className="flex items-center gap-6 pt-4 text-xs text-indigo-300">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>پشتیبانی از #C و دات‌نت</span>
               </div>
-              <div>
-                <p className="text-2xl font-black text-white">#C و AI</p>
-                <p className="text-xs text-indigo-300">تکنولوژی‌های پیشرفته</p>
-              </div>
-              <div>
-                <p className="text-2xl font-black text-white">۹۸٪</p>
-                <p className="text-xs text-indigo-300">رضایت کاربران</p>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>دستیار هوش مصنوعی ۲۴ ساعته</span>
               </div>
             </div>
           </div>
 
-          {/* Right Preview Dashboard Mockup */}
-          <div className="lg:col-span-5">
-            <div className="bg-indigo-950/80 border-2 border-[#6366F1]/50 rounded-3xl p-6 shadow-2xl shadow-[#6366F1]/20 space-y-6 relative backdrop-blur-xl">
-              <div className="absolute -top-3 -right-3 px-3 py-1 bg-[#6366F1] text-white text-[11px] font-black rounded-xl shadow-lg">
-                پیش‌نمایش زنده داشبورد
-              </div>
-
-              {/* User Profile Header in Mockup */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#6366F1]/30">
+          {/* Hero Preview Card */}
+          <div className="lg:col-span-5 relative">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#6366F1] to-purple-500 opacity-30 blur-xl"></div>
+            <div className="relative bg-indigo-950/80 border border-[#6366F1]/50 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl backdrop-blur-xl">
+              <div className="flex items-center justify-between border-b border-[#6366F1]/30 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#6366F1] flex items-center justify-center text-white font-black text-lg shadow-lg shadow-[#6366F1]/40">
-                    {currentPersona.name?.[0] || 'ک'}
+                  <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white font-black">
+                    K
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-white">{currentPersona.name || 'کاربر گرامی'}</h4>
-                    <p className="text-xs text-indigo-300">سطح: {currentPersona.level || 'پیشرفته'}</p>
+                    <h3 className="text-sm font-bold text-white">داشبورد شخصی‌سازی شده</h3>
+                    <p className="text-[11px] text-indigo-300">مسیر پیشرفت مهندسی نرم‌افزار</p>
                   </div>
                 </div>
-                <div className="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
-                  استریک فعال 🔥
+                <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">
+                  فعال
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex justify-between text-xs text-indigo-300">
+                  <span>پیشرفت دوره #C پیشرفته</span>
+                  <span className="text-white font-bold">۷۵٪</span>
+                </div>
+                <div className="w-full h-2.5 bg-indigo-900 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#6366F1] w-3/4 rounded-full"></div>
                 </div>
               </div>
 
-              {/* Active Course Card Preview */}
-              <div className="bg-indigo-900/40 border border-[#6366F1]/40 rounded-2xl p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#F3F4F6] px-2.5 py-1 rounded-lg bg-[#6366F1]/30">
-                    دوره پرچمدار
-                  </span>
-                  <span className="text-xs font-bold text-indigo-300">۶۵٪ پیشرفت</span>
-                </div>
-                <h5 className="text-base font-black text-white">برنامه‌نویسی پیشرفته با #C و دات‌نت</h5>
-                
-                {/* Progress bar */}
-                <div className="w-full h-2.5 bg-indigo-950 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#F3F4F6] rounded-full" style={{ width: '65%' }}></div>
-                </div>
-              </div>
-
-              {/* Quick AI Assistant Box */}
-              <div className="bg-indigo-950/90 border border-[#6366F1]/40 rounded-2xl p-4 space-y-2">
+              <div className="bg-indigo-900/50 border border-[#6366F1]/30 rounded-2xl p-4 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6]">
                   <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
                   <span>دستیار هوش مصنوعی KODEVRA</span>
@@ -122,6 +103,78 @@ export const LandingPage: React.FC<LandingPageProps> = ({ currentPersona = {}, o
                 </span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it Works / 4-Step Interactive Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+            <Layers className="w-4 h-4 text-[#F3F4F6]" />
+            <span>مسیر گام‌به‌گام یادگیری</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-black text-white">چطور کار می‌کند؟</h2>
+          <p className="text-sm text-indigo-200 max-w-xl mx-auto">
+            چهار گام ساده و علمی برای تبدیل شدن به یک برنامه‌نویس حرفه‌ای با پشتیبانی هوش مصنوعی
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Step 01 */}
+          <div className="bg-indigo-950/70 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl relative group">
+            <div className="absolute top-6 left-6 text-3xl font-black text-[#6366F1]/30 group-hover:text-[#6366F1] transition">
+              01
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Sparkles className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">تعیین سطح</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              شناخت مهارت‌ها و نقاط ضعف
+            </p>
+          </div>
+
+          {/* Step 02 */}
+          <div className="bg-indigo-950/70 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl relative group">
+            <div className="absolute top-6 left-6 text-3xl font-black text-[#6366F1]/30 group-hover:text-[#6366F1] transition">
+              02
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <BookOpen className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">مسیر اختصاصی</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              ساخت برنامه متناسب با هدف تو
+            </p>
+          </div>
+
+          {/* Step 03 */}
+          <div className="bg-indigo-950/70 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl relative group">
+            <div className="absolute top-6 left-6 text-3xl font-black text-[#6366F1]/30 group-hover:text-[#6366F1] transition">
+              03
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Terminal className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">یادگیری عملی</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              آموزش، تمرین و بررسی کد
+            </p>
+          </div>
+
+          {/* Step 04 */}
+          <div className="bg-indigo-950/70 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl relative group">
+            <div className="absolute top-6 left-6 text-3xl font-black text-[#6366F1]/30 group-hover:text-[#6366F1] transition">
+              04
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <TrendingUp className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">پیشرفت واقعی</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              ساخت پروژه و سنجش مهارت
+            </p>
           </div>
         </div>
       </section>
