@@ -59,30 +59,28 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
       const found = users.find((u: any) => u.email === email && u.password === password);
       if (!found) {
         // If not found in custom registered, allow demo login or create session
-        const demoUser: Persona = {
+        const demoUser: UserProfile = {
           id: 'custom_user_' + Math.random().toString(36).substring(2, 6),
           name: email.split('@')[0] || 'کاربر گرامی',
-          age: 25,
+          email: email,
           roleTitle: 'توسعه‌دهنده نرم‌افزار',
           goal: 'ارتقای مهارت برنامه‌نویسی',
-          painPoint: 'یادگیری سریع و کاربردی',
           avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-          activeCourseId: 'c1',
+          activeCourseId: 'course-1',
           progressPercent: 12,
           streakDays: 3,
         };
         onLoginSuccess?.(demoUser);
         onClose?.();
       } else {
-        const loggedInUser: Persona = {
+        const loggedInUser: UserProfile = {
           id: found.id,
           name: found.name,
-          age: found.age || 25,
+          email: found.email,
           roleTitle: found.roleTitle || 'برنامه‌نویس',
           goal: found.goal || 'یادگیری تخصصی',
-          painPoint: found.painPoint || 'تسلط بر کدنویسی',
           avatar: found.avatar || '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-          activeCourseId: found.activeCourseId || 'c1',
+          activeCourseId: found.activeCourseId || 'course-1',
           progressPercent: found.progressPercent || 10,
           streakDays: found.streakDays || 2,
         };

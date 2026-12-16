@@ -58,7 +58,7 @@ export function Navbar({ currentUser = {}, activeTab, onTabChange, onOpenAssessm
             }`}
           >
             <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
-            دستیار هوشمند
+            دستیار هوشمند AI
           </button>
           
           <button
@@ -202,7 +202,7 @@ export function Navbar({ currentUser = {}, activeTab, onTabChange, onOpenAssessm
               <div className="space-y-2">
                 <div className="px-4 py-2 flex items-center gap-3 bg-[#6366F1]/20 rounded-xl">
                   <UserIcon className="w-5 h-5 text-[#F3F4F6]" />
-                  <span className="text-sm font-bold text-white">{currentPersona.name}</span>
+                  <span className="text-sm font-bold text-white">{currentUser.name || 'کاربر گرامی'}</span>
                 </div>
                 <button
                   onClick={() => { onTabChange?.('dashboard'); setMobileMenuOpen(false); }}
