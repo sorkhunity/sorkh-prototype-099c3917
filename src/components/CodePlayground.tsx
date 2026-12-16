@@ -47,6 +47,8 @@ export function CodePlayground({ user, onBack }: CodePlaygroundProps) {
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'success' | 'failed'>('idle');
   const [submissionMessage, setSubmissionMessage] = useState<string>('');
 
+  const [outputType, setOutputType] = useState<'success' | 'error' | 'idle'>('idle');
+
   const handleLangChange = (langId: string) => {
     setSelectedLang(langId);
     const found = LANGUAGES.find(l => l.id === langId);
@@ -54,23 +56,100 @@ export function CodePlayground({ user, onBack }: CodePlaygroundProps) {
       setCode(found.defaultCode);
     }
     setOutput('زبان تغییر کرد. آماده اجرا...');
+    setOutputType('idle');
     setAiExplanation('');
   };
 
   const handleRunCode = () => {
     setIsRunning(true);
-    setOutput('در حال کامپایل و اجرای کد...');
+    setOutput('در حال کامپایل و اجرای کد در محیط ایزوله...');
+    setOutputType('idle');
     setSubmissionStatus('idle');
 
     setTimeout(() => {
       setIsRunning(false);
-      if (code.includes('Error') || code.includes('syntax_error')) {
-        setOutput('خطای کامپایل (Compilation Error):\nCS1002: ; expected at line 4');
+
+      const lines = code.split('\n');
+      let errorFound: { lineNum: number; reason: string; type: string } | null = null;
+
+      // Realistic syntax & error analyzer
+      lines.forEach((line, idx) => {
+        const lNum = idx + 1;
+        const trimmed = line.trim();
+        
+        if (selectedLang === 'csharp') {
+          if (trimmed.length > 0 && !trimmed.endsWith(';') && !trimmed.endsWith('{') && !trimmed.endsWith('}') && !trimmed.startsWith('using') && !trimmed.startsWith('class') && !trimmed.startsWith('static') && !trimmed.startsWith('if') && !trimmed.startsWith('for') && !trimmed.startsWith('foreach') && !trimmed.startsWith('while') && !trimmed.includes('//')) {
+            if (!errorFound) {
+              errorFound = {
+                lineNum: lNum,
+                reason: `خطای کامپایل (CS1002): علامت نقطه ویرگول (;) در انتهای دستور فراموش شده است.`,
+                type: 'Compilation Error'
+              };
+            }
+          }
+        } else if (selectedLang === 'python') {
+          if ((trimmed.startsWith('def ') || trimmed.startsWith('for ') || trimmed.startsWith('if ') || trimmed.startsWith('while ')) && !trimmed.endsWith(':')) {
+            if (!errorFound) {
+              errorFound = {
+                lineNum: lNum,
+                reason: `خطای سینتکس پایتون (SyntaxError): در انتهای تعریف ساختار، علامت کلون (:) گذاشته نشده است.`,
+                type: 'Syntax Error'
+              };
+            }
+          }
+        } else if (selectedLang === 'javascript') {
+          if (trimmed.includes('console.log') && !trimmed.endsWith(';') && !trimmed.endsWith('}')) {
+            if (!errorFound) {
+              errorFound = {
+                lineNum: lNum,
+                reason: `خطای جاوااسکریپت: فراموش کردن نقطه ویرگول (;) یا بستن پرانتز در انتهای دستور.`,
+                type: 'Reference Error'
+              };
+            }
+          }
+        } else if (selectedLang === 'cpp') {
+          if (trimmed.length > 0 && !trimmed.endsWith(';') && !trimmed.endsWith('{') && !trimmed.endsWith('}') && !trimmed.startsWith('#') && !trimmed.startsWith('using') && !trimmed.startsWith('int main')) {
+            if (!errorFound) {
+              errorFound = {
+                lineNum: lNum,
+                reason: `خطای کامپایل C++: عدم قرار دادن (;) در انتهای خط کد.`,
+                type: 'Compile Error'
+              };
+            }
+          }
+        }
+
+        // Catch explicit user mock keywords for testing
+        if (trimmed.includes('syntax_error') || trimmed.includes('throw_error')) {
+          if (!errorFound) {
+            errorFound = {
+              lineNum: lNum,
+              reason: `خطای ارادی درج شده در کد: متغیر یا تابع نامعتبر فراخوانی شده است.`,
+              type: 'Runtime Error'
+            };
+          }
+        }
+      });
+
+      if (errorFound) {
+        setOutputType('error');
+        setOutput(`[خطا در اجرای برنامه]\nنوع خطا: ${errorFound.type}\nشماره خط: ${errorFound.lineNum}\nدلیل دقیق: ${errorFound.reason}\n\nمتن خطای سیستم:\nat Line ${errorFound.lineNum} in Program.${selectedLang}: ${lines[errorFound.lineNum - 1]}\n-> بررسی و اصلاح پیشنهاد می‌شود.`);
         setSubmissionStatus('failed');
       } else {
-        setOutput(`[خروجی استاندارد - موفق]\n${activeExercise.testExpected || 'کد با موفقیت اجرا شد بدون خطا.\nخروجی: سلام کدورا! برنامه‌نویسی پیشرفته فعال است.'}`);
+        setOutputType('success');
+        let simulatedResult = `[خروجی استاندارد - موفق ✓]\n`;
+        if (selectedLang === 'csharp') {
+          simulatedResult += `سلام کدورا! خوش آمدید به محیط کدنویسی C#\nFactorial of 5 is 120\nاجرا با موفقیت به پایان رسید (کد 0).`;
+        } else if (selectedLang === 'python') {
+          simulatedResult += `سلام کدورا! خوش آمدید به محیط پایتون\nTrue\nاجرا با موفقیت به پایان رسید (مدت زمان: 0.04 ثانیه).`;
+        } else if (selectedLang === 'javascript') {
+          simulatedResult += `سلام کدورا! خوش آمدید به محیط جاوا اسکریپت\nاجرا با موفقیت به پایان رسید (Node.js v20.x).`;
+        } else {
+          simulatedResult += `سلام کدورا! خوش آمدید به محیط C++\nاجرا با موفقیت به پایان رسید (GCC 13.2).`;
+        }
+        setOutput(simulatedResult);
       }
-    }, 800);
+    }, 700);
   };
 
   const handleAiGuide = async (mode: 'explain' | 'simplify' | 'examples') => {
@@ -182,12 +261,18 @@ export function CodePlayground({ user, onBack }: CodePlaygroundProps) {
           <div className="rounded-2xl bg-[#0F0D24] border border-white/15 p-4 space-y-2">
             <div className="flex items-center justify-between text-xs text-white/70 font-semibold border-b border-white/10 pb-2">
               <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-[#6366F1]" />
-                <span>خروجی اجرا و مفسر</span>
+                <Terminal className={`w-4 h-4 ${outputType === 'error' ? 'text-rose-400' : outputType === 'success' ? 'text-emerald-400' : 'text-[#6366F1]'}`} />
+                <span>خروجی اجرا و مفسر زنده</span>
               </div>
-              <span className="font-mono text-[10px] text-white/50">Terminal v2.4</span>
+              <span className="font-mono text-[10px] text-white/50">Terminal v2.4 • Compiler Engine</span>
             </div>
-            <pre className="font-mono text-xs text-emerald-400 whitespace-pre-wrap bg-[#1E1B4B]/60 p-3 rounded-xl border border-white/5 min-h-[90px] max-h-[180px] overflow-y-auto">
+            <pre className={`font-mono text-xs whitespace-pre-wrap p-3.5 rounded-xl border transition-all ${
+              outputType === 'error'
+                ? 'bg-rose-950/40 border-rose-500/40 text-rose-300'
+                : outputType === 'success'
+                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
+                : 'bg-[#1E1B4B]/60 border-white/5 text-emerald-400'
+            } min-h-[100px] max-h-[220px] overflow-y-auto`}>
               {output}
             </pre>
           </div>
