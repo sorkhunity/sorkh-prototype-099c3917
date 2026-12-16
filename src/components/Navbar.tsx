@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Persona, PersonaId } from '../types';
+import { UserProfile } from '../types';
 import { Sparkles, BookOpen, GraduationCap, CreditCard, LayoutDashboard, Menu, X, LogIn, LogOut, User as UserIcon } from 'lucide-react';
 import { OrganizationServices } from './OrganizationServices';
 
 interface NavbarProps {
-  currentPersona: Persona;
-  onSwitchPersona: (id: PersonaId) => void;
+  currentUser: UserProfile;
   activeTab: string;
   onTabChange: (tab: string) => void;
   onOpenAssessment: () => void;
@@ -14,7 +13,7 @@ interface NavbarProps {
   onLogout: () => void;
 }
 
-export function Navbar({ currentPersona = {}, onSwitchPersona, activeTab, onTabChange, onOpenAssessment, isLoggedIn, onLoginClick, onLogout }: NavbarProps) {
+export function Navbar({ currentUser, activeTab, onTabChange, onOpenAssessment, isLoggedIn, onLoginClick, onLogout }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 

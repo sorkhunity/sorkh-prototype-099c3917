@@ -1,3 +1,15 @@
+export const auth = {
+  async me() {
+    const raw = localStorage.getItem('kodevra_current_user');
+    if (!raw) return { actorId: 'guest', role: 'member', user: null };
+    try {
+      const u = JSON.parse(raw);
+      return { actorId: u.id || 'user_1', role: u.role || 'member', user: u };
+    } catch {
+      return { actorId: 'guest', role: 'member', user: null };
+    }
+  }
+};
 
 export const ai = {
   async generate(prompt: string): Promise<string> {
@@ -33,5 +45,11 @@ export const db = {
     const updated = items.map((item: any) => item.id === id ? { ...item, ...patch, updated_at: new Date().toISOString() } : item);
     localStorage.setItem(`kodevra_${collection}`, JSON.stringify(updated));
     return updated.find((i: any) => i.id === id);
+  },
+  async remove(collection: string, id: string) {
+    const items = await db.list(collection);
+    const updated = items.filter((item: any) => item.id !== id);
+    localStorage.setItem(`kodevra_${collection}`, JSON.stringify(updated));
+    return true;
   }
 };
