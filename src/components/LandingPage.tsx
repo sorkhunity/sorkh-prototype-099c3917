@@ -254,6 +254,244 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment, onE
           </div>
         </div>
       </section>
+
+      {/* Section 4: Programming Languages, Dashboard Preview, Plans, Testimonials & FAQ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pt-8">
+        {/* Languages Showcase */}
+        <div className="space-y-10">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+              <Terminal className="w-4 h-4 text-[#F3F4F6]" />
+              <span>پوشش جامع تکنولوژی‌ها</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-white">زبان‌های برنامه‌نویسی و مسیرهای تخصصی</h2>
+            <p className="text-sm text-indigo-200 max-w-xl mx-auto">
+              از سی‌شارپ و دات‌نت تا جاوااسکریپت و پایتون؛ همه در یک پلتفرم هوشمند
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-indigo-950/70 border-2 border-[#6366F1] rounded-3xl p-6 space-y-4 shadow-xl relative">
+              <div className="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-[#6366F1] text-white text-[10px] font-bold">
+                ویژه / پرطرفدار
+              </div>
+              <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/30 border border-[#6366F1] flex items-center justify-center text-white font-black text-lg">
+                #C
+              </div>
+              <h3 className="text-lg font-black text-white">سی‌شارپ و دات‌نت</h3>
+              <p className="text-xs text-indigo-200 leading-relaxed">
+                توسعه وب‌سرویس‌های ASP.NET Core، برنامه‌های دسکتاپ و بازی‌های مدرن با استانداردهای جهانی.
+              </p>
+              <div className="pt-2 text-xs text-[#F3F4F6] font-bold flex items-center gap-1">
+                <span>۴۸ درس تخصصی</span> • <span>پروژه محور</span>
+              </div>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-900 border border-[#6366F1]/40 flex items-center justify-center text-amber-300 font-black text-lg">
+                JS
+              </div>
+              <h3 className="text-lg font-black text-white">جاوااسکریپت و ری‌اکت</h3>
+              <p className="text-xs text-indigo-200 leading-relaxed">
+                تسلط بر فرانت‌اند مدرن، Node.js و ساخت اپلیکیشن‌های وب پویا و سریع.
+              </p>
+              <div className="pt-2 text-xs text-indigo-300 font-bold flex items-center gap-1">
+                <span>۵۴ درس تخصصی</span> • <span>پروژه محور</span>
+              </div>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-900 border border-[#6366F1]/40 flex items-center justify-center text-blue-300 font-black text-lg">
+                PY
+              </div>
+              <h3 className="text-lg font-black text-white">پایتون و هوش مصنوعی</h3>
+              <p className="text-xs text-indigo-200 leading-relaxed">
+                یادگیری علم داده، اسکریپت‌نویسی پیشرفته و ساخت مدل‌های هوش مصنوعی و یادگیری ماشین.
+              </p>
+              <div className="pt-2 text-xs text-indigo-300 font-bold flex items-center gap-1">
+                <span>۴۰ درس تخصصی</span> • <span>پروژه محور</span>
+              </div>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-900 border border-[#6366F1]/40 flex items-center justify-center text-emerald-300 font-black text-lg">
+                DB
+              </div>
+              <h3 className="text-lg font-black text-white">پایگاه داده و معماری</h3>
+              <p className="text-xs text-indigo-200 leading-relaxed">
+                طراحی دیتابیس‌های SQL و NoSQL، بهینه‌سازی کوئری‌ها و معماری میکروسرویس.
+              </p>
+              <div className="pt-2 text-xs text-indigo-300 font-bold flex items-center gap-1">
+                <span>۳۰ درس تخصصی</span> • <span>پروژه محور</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Dashboard Preview Showcase */}
+        <div className="bg-gradient-to-r from-indigo-950 via-indigo-900 to-indigo-950 border border-[#6366F1]/50 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#6366F1]/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+                <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
+                <span>نمونه داشبورد شخصی یادگیرنده</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black text-white">کنترل کامل بر پیشرفت روزانه و استریک یادگیری</h3>
+              <p className="text-sm text-indigo-200 leading-relaxed">
+                در داشبورد اختصاصی خودتان، دوره‌های فعال، چک‌لیست درس‌ها، وضعیت استریک روزانه و بازخورد هوش مصنوعی را در یک صفحه مدرن و سریع مدیریت کنید.
+              </p>
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center gap-3 text-xs text-indigo-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>نمایش درصد پیشرفت لحظه‌ای در هر درس و سرفصل</span>
+                </div>
+                <div className="flex items-center gap-3 text-xs text-indigo-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>دسترسی مستقیم به دستیار صوتی و متنی رفع اشکال کد</span>
+                </div>
+                <div className="flex items-center gap-3 text-xs text-indigo-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>گزارش استریک و استمرار یادگیری برای ایجاد انگیزه مداوم</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 bg-indigo-950/90 border border-[#6366F1]/40 rounded-2xl p-6 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-[#6366F1]/30 pb-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
+                  <span>داشبورد فعال (کاربر نمونه)</span>
+                </div>
+                <span className="text-[11px] text-indigo-300">استریک: ۵ روز متوالی 🔥</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-indigo-900/60 p-3.5 rounded-xl border border-[#6366F1]/30 space-y-1">
+                  <div className="text-[11px] text-indigo-300">دوره‌های تکمیل‌شده</div>
+                  <div className="text-lg font-black text-white">۴ از ۶</div>
+                </div>
+                <div className="bg-indigo-900/60 p-3.5 rounded-xl border border-[#6366F1]/30 space-y-1">
+                  <div className="text-[11px] text-indigo-300">امتیاز مهارت هوش مصنوعی</div>
+                  <div className="text-lg font-black text-[#F3F4F6]">۸۴۰ XP</div>
+                </div>
+              </div>
+              <div className="bg-indigo-900/40 p-4 rounded-xl border border-[#6366F1]/30 space-y-2">
+                <div className="flex justify-between text-xs font-bold text-white">
+                  <span>پیشرفت دوره تخصصی #C پیشرفته</span>
+                  <span>۷۰٪</span>
+                </div>
+                <div className="w-full h-2 bg-indigo-950 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#6366F1] w-7/12 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Testimonials */}
+        <div className="space-y-10">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+              <Award className="w-4 h-4 text-[#F3F4F6]" />
+              <span>داستان موفقیت دانشجویان</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-white">نظرات برنامه‌نویسانی که با KODEVRA رشد کردند</h2>
+            <p className="text-sm text-indigo-200 max-w-xl mx-auto">
+              ببینید چطور مسیر شخصی‌سازی‌شده هوش مصنوعی به بچه‌ها کمک کرد تا وارد بازار کار شوند
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+              <p className="text-xs text-indigo-200 leading-relaxed italic">
+                «من همیشه در یادگیری سی‌شارپ و مفهوم LINQ گیر می‌کردم. دستیار هوش مصنوعی KODEVRA کدهای من رو خط به خط بررسی کرد و با مثال‌های ساده متوجه شدم.»
+              </p>
+              <div className="flex items-center gap-3 pt-4 border-t border-[#6366F1]/30">
+                <div className="w-10 h-10 rounded-full bg-[#6366F1] flex items-center justify-center text-white font-bold text-sm">
+                  ع
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">علی‌رضا کریمی</h4>
+                  <p className="text-[10px] text-indigo-300">توسعه‌دهنده دات‌نت</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+              <p className="text-xs text-indigo-200 leading-relaxed italic">
+                «چون شاغل هستم وقت کمی داشتم. برنامه‌ریز هوشمند سایت دقیقاً بر اساس ساعات آزادم در شبانه‌روز درس‌ها رو چید و تونستم استریک ۱۲ روزه بسازم.»
+              </p>
+              <div className="flex items-center gap-3 pt-4 border-t border-[#6366F1]/30">
+                <div className="w-10 h-10 rounded-full bg-indigo-700 flex items-center justify-center text-white font-bold text-sm">
+                  س
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">سارا احمدی</h4>
+                  <p className="text-[10px] text-indigo-300">دانشجو و کارآموز نرم‌افزار</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+              <p className="text-xs text-indigo-200 leading-relaxed italic">
+                «آزمون تعیین سطحش دقیقاً نقاط ضعفم رو در الگوریتم‌ها تشخیص داد. الان با پلن حرفه‌ای هم به چالش‌های پیشرفته دسترسی دارم و هم کدریویو آنی.»
+              </p>
+              <div className="flex items-center gap-3 pt-4 border-t border-[#6366F1]/30">
+                <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                  م
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white">محمد رضایی</h4>
+                  <p className="text-[10px] text-indigo-300">موسس استارتاپ فنی</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ Accordion */}
+        <div className="space-y-8 max-w-4xl mx-auto">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+              <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
+              <span>پاسخ به پرسش‌های متداول</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-white">سوالات پرتکرار کاربران</h2>
+          </div>
+
+          <div className="space-y-4">
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-2xl p-6 space-y-2 shadow-lg">
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+                آیا برای شروع یادگیری برنامه‌نویسی به دانش قبلی نیاز دارم؟
+              </h4>
+              <p className="text-xs text-indigo-200 leading-relaxed pr-4">
+                خیر! آزمون تعیین سطح هوشمند KODEVRA از صفر تا مباحث پیشرفته را برای شما پوشش می‌دهد و نقشه راه متناسب با سطح شما را می‌سازد.
+              </p>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-2xl p-6 space-y-2 shadow-lg">
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+                دستیار هوش مصنوعی چگونه به رفع باگ کد من کمک می‌کند؟
+              </h4>
+              <p className="text-xs text-indigo-200 leading-relaxed pr-4">
+                شما می‌توانید کد خود را در بخش پلیر درس یا چت‌بات وارد کنید. هوش مصنوعی خطاهای منطقی و نحوی را شناسایی کرده و راهکار بهینه‌سازی را به زبان ساده فارسی توضیح می‌دهد.
+              </p>
+            </div>
+
+            <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-2xl p-6 space-y-2 shadow-lg">
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+                آیا پس از اتمام دوره‌ها مدرک یا پروژه دریافت می‌کنم؟
+              </h4>
+              <p className="text-xs text-indigo-200 leading-relaxed pr-4">
+                بله، تمام دوره‌ها شامل پروژه‌های عملی واقعی هستند که می‌توانید آن‌ها را به رزومه کاری یا گیت‌هاب خود اضافه کنید.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

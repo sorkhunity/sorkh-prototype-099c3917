@@ -44,20 +44,23 @@ export type UserProfile = {
   activeCourseId?: string;
   progressPercent?: number;
   streakDays?: number;
-  painPoint?: string;
-  age?: number;
+  learningGoal?: string;
+  preferredLanguage?: string;
+  plan?: {
+    id: string;
+    name: string;
+    status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+    updated_at: string;
+  };
+  needsProfile?: boolean;
 };
-
-export type Persona = UserProfile;
 
 export const DEFAULT_USER: UserProfile = {
   id: 'user-default',
   name: 'کاربر گرامی',
   email: 'user@kodevra.ai',
-  age: 24,
   roleTitle: 'توسعه‌دهنده نرم‌افزار',
   goal: 'تسلط بر توسعه نرم‌افزار و هوش مصنوعی',
-  painPoint: 'نیاز به یادگیری پروژه محور و سریع',
   avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
   activeCourseId: 'course-1',
   progressPercent: 30,

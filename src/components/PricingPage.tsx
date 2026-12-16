@@ -121,7 +121,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ currentUser, onSelectP
         {/* PRO PLAN (Featured) */}
         <div className="bg-gradient-to-b from-[#1E1B4B] to-indigo-950 border-2 border-[#6366F1] rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative group scale-105 z-10">
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#6366F1] text-white px-4 py-1 rounded-full text-xs font-bold shadow-lg shadow-[#6366F1]/50">
-            محبوب‌ترین انتخاب {currentPersona.name}
+            محبوب‌ترین انتخاب کاربران
           </div>
 
           <div className="space-y-6">
