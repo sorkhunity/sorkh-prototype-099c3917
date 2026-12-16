@@ -9,11 +9,14 @@ import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
 import { AssessmentModal } from './components/AssessmentModal';
-import { PersonaId, Persona } from './types';
+import { PersonaId, Persona, PERSONAS } from './types';
 
 export default function App() {
   const [currentPersonaId, setCurrentPersonaId] = useState<PersonaId>('ali');
-  const [activeTab, setActiveTab] = useState<string>('landing'); // landing, dashboard, catalog, lesson, pricing, admin
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return ['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin'].includes(hash) ? hash : 'landing';
+  });
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
@@ -30,6 +33,23 @@ export default function App() {
   const basePersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
   const currentPersona = customUser || basePersona;
   const activeCourse = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin'].includes(hash)) {
+        setActiveTab(hash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const changeTab = (tab: string) => {
+    setActiveTab(tab);
+    window.location.hash = tab === 'landing' ? '' : `#${tab}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     if (customUser) {
@@ -49,13 +69,12 @@ export default function App() {
 
   const handleStartLesson = (courseId: string) => {
     setSelectedCourseId(courseId);
-    setActiveTab('lesson');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    changeTab('lesson');
   };
 
   const handleSelectPlan = (planName: string) => {
     alert(`شما با موفقیت اشتراک ${planName} را انتخاب کردید! به درگاه پرداخت هدایت می‌شوید.`);
-    setActiveTab('dashboard');
+    changeTab('dashboard');
   };
 
   const handleLoginClick = () => {
@@ -67,14 +86,14 @@ export default function App() {
     localStorage.setItem('kodevra_custom_user', JSON.stringify(newUser));
     setIsLoggedIn(true);
     setAuthModalOpen(false);
-    setActiveTab('dashboard');
+    changeTab('dashboard');
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
     setCustomUser(null);
     localStorage.removeItem('kodevra_custom_user');
-    setActiveTab('landing');
+    changeTab('landing');
   };
 
   return (
@@ -85,8 +104,7 @@ export default function App() {
         onSwitchPersona={handlePersonaSwitch}
         activeTab={activeTab}
         onTabChange={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          changeTab(tab);
         }}
         onOpenAssessment={() => setIsAssessmentOpen(true)}
         isLoggedIn={isLoggedIn}
@@ -100,7 +118,7 @@ export default function App() {
           <LandingPage
             currentPersona={currentPersona}
             onStartAssessment={() => setIsAssessmentOpen(true)}
-            onExploreCourses={() => setActiveTab('catalog')}
+            onExploreCourses={() => changeTab('catalog')}
           />
         )}
 
@@ -125,7 +143,7 @@ export default function App() {
             course={activeCourse}
             lessons={LESSONS}
             currentPersona={currentPersona}
-            onBack={() => setActiveTab('dashboard')}
+            onBack={() => changeTab('dashboard')}
           />
         )}
 
@@ -137,7 +155,7 @@ export default function App() {
 
         {activeTab === 'admin' && (
           <AdminDashboard
-            onBack={() => setActiveTab('dashboard')}
+            onBack={() => changeTab('dashboard')}
           />
         )}
       </main>
