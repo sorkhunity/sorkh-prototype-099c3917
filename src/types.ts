@@ -44,5 +44,24 @@ export interface UserProfile {
   activeCourseId: string;
   progressPercent: number;
   streakDays: number;
-  painPoint?: string;
+  painPoint: string;
 }
+
+export type Persona = UserProfile;
+export type PersonaId = string;
+export const PERSONAS: UserProfile[] = [
+  {
+    id: 'user-1',
+    name: 'کاربر گرامی',
+    email: 'user@kodevra.ai',
+    roleTitle: 'توسعه‌دهنده نرم‌افزار',
+    goal: 'تسلط بر معماری پیشرفته و هوش مصنوعی',
+    avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    activeCourseId: 'course-1',
+    progressPercent: 45,
+    streakDays: 5,
+    painPoint: 'دسترسی سریع به راهکارها و پروژه‌های واقعی'
+  }
+];
+
+export const DEFAULT_USER: UserProfile = PERSONAS[0];

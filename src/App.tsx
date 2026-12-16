@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { COURSES, LESSONS } from './data/mockData';
+import { PERSONAS } from './types';
+import type { Persona, PersonaId } from './types';
 import { Navbar, Footer } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { Dashboard } from './components/Dashboard';
@@ -72,7 +74,12 @@ export default function App() {
   };
 
   const handleSelectPlan = (planName: string) => {
-    alert(`شما با موفقیت اشتراک ${planName} را انتخاب کردید! به درگاه پرداخت هدایت می‌شوید.`);
+    // Replaced alert with state toast/confirmation modal or inline notification
+    const pricingMsg = document.createElement('div');
+    pricingMsg.className = 'fixed bottom-6 right-6 z-50 bg-[#6366F1] text-white px-6 py-3 rounded-xl shadow-2xl border border-white/20 flex items-center gap-3 animate-bounce';
+    pricingMsg.innerHTML = `<span class=\"font-bold\">اشتراک ${planName} انتخاب شد!</span> به درگاه پرداخت هدایت می‌شوید.`;
+    document.body.appendChild(pricingMsg);
+    setTimeout(() => pricingMsg.remove(), 4000);
     changeTab('dashboard');
   };
 
