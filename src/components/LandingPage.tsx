@@ -182,30 +182,64 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment, onE
       {/* Features Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3">
-          <h2 className="text-2xl sm:text-4xl font-black text-white">چرا KODEVRA بهترین انتخاب شماست؟</h2>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#F3F4F6] text-xs font-bold">
+            <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
+            <span>فناوری‌های پیشرفته یادگیری</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-black text-white">امکانات هوشمند KODEVRA.AI</h2>
           <p className="text-sm text-indigo-200 max-w-xl mx-auto">
-            ترکیبی بی‌نظیر از آموزش تخصصی #C و سایر زبان‌ها، تست هوشمند و مربی هوش مصنوعی
+            مجموعه‌ای کامل از ابزارهای هوش مصنوعی و مربی‌گری تخصصی برای تسریع یادگیری برنامه‌نویسی
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
             <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
-              <Terminal className="w-6 h-6" />
+              <Cpu className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-black text-white">مسیر اختصاصی #C و دات‌نت</h3>
+            <h3 className="text-lg font-black text-white">دستیار هوشمند متنی و صوتی</h3>
             <p className="text-xs text-indigo-200 leading-relaxed">
-              آموزش جامع و پروژه‌محور زبان سی‌شارپ از سطح مقدماتی تا معماری سازمانی و پلتفرم‌های ابری.
+              ارتباط مستقیم با مربی هوش مصنوعی ۲۴ ساعته برای پرسش و پاسخ تکنیکال، رفع ابهامات و توضیح کدهای پیچیده.
             </p>
           </div>
 
           <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
             <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
-              <Cpu className="w-6 h-6" />
+              <Sparkles className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-black text-white">دستیار رفع باگ هوشمند</h3>
+            <h3 className="text-lg font-black text-white">آزمون تعیین سطح</h3>
             <p className="text-xs text-indigo-200 leading-relaxed">
-              هر زمان در کدهای خود به خطا خوردید، مربی AI خطاهای شما را تحلیل کرده و راهکار بهینه را ارائه می‌دهد.
+              ارزیابی دقیق دانش فعلی شما در #C و سایر زبان‌ها برای طراحی دقیق‌ترین نقشه راه اختصاصی.
+            </p>
+          </div>
+
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <BookOpen className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">برنامه‌ریز شخصی</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              سیستم هوشمند زمان‌بندی روزانه بر اساس استریک‌ها، اهداف و وقت آزاد شما برای حفظ استمرار یادگیری.
+            </p>
+          </div>
+
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Terminal className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">بررسی کد (Code Review)</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              تحلیل آنی کدهای شما توسط هوش مصنوعی جهت تشخیص باگ‌ها، بهبود عملکرد و رعایت استانداردهای تمیزنویسی.
+            </p>
+          </div>
+
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">تمرین‌های هوشمند</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              چالش‌های کدنویسی پویا که با توجه به میزان پیشرفت شما سخت‌تر شده و نقاط ضعف‌تان را پوشش می‌دهند.
             </p>
           </div>
 
@@ -213,9 +247,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment, onE
             <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-black text-white">ورود سریع به بازار کار</h3>
+            <h3 className="text-lg font-black text-white">پروژه‌های واقعی</h3>
             <p className="text-xs text-indigo-200 leading-relaxed">
-              ساخت پروژه‌های واقعی، گیت‌هاب فعال و رزومه‌ساز حرفه‌ای برای استخدام تضمینی در شرکت‌های برتر.
+              ساخت اپلیکیشن‌های کاربردی و آماده برای رزومه، از وب‌سرویس‌های دات‌نت تا سیستم‌های ابری پیشرفته.
             </p>
           </div>
         </div>

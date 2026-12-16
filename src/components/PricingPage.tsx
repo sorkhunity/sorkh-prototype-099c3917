@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Check, Zap, Crown, Shield, ArrowRight, Sparkles, HelpCircle } from 'lucide-react';
-import { Persona } from '../types';
+import { UserProfile } from '../types';
 
 interface PricingPageProps {
-  currentPersona: Persona;
+  currentUser?: UserProfile;
   onSelectPlan: (plan: 'free' | 'pro' | 'business') => void;
 }
 
-export const PricingPage: React.FC<PricingPageProps> = ({ currentPersona = {}, onSelectPlan }) => {
+export const PricingPage: React.FC<PricingPageProps> = ({ currentUser, onSelectPlan }) => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [successToast, setSuccessToast] = useState<string | null>(null);
 
@@ -17,8 +17,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ currentPersona = {}, o
       plan === 'free' 
         ? 'پلن رایگان فعال است.' 
         : plan === 'pro' 
-          ? `اشتراک حرفه‌ای (Pro) با موفقیت برای ${currentPersona.name} فعال شد!` 
-          : `اشتراک تجاری (Business) با موفقیت برای ${currentPersona.name} فعال شد!`
+          ? `اشتراک حرفه‌ای (Pro) با موفقیت برای ${currentUser?.name || 'شما'} فعال شد!` 
+          : `اشتراک تجاری (Business) با موفقیت برای ${currentUser?.name || 'شما'} فعال شد!`
     );
     setTimeout(() => setSuccessToast(null), 4000);
   };
@@ -42,7 +42,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ currentPersona = {}, o
           تعرفه‌های هوشمند kodevra.ai
         </h2>
         <p className="text-sm text-indigo-200 leading-relaxed">
-          پلن متناسب با نیاز {currentPersona.name} را انتخاب کنید و بدون محدودیت به مسیرهای یادگیری و دستیار هوش مصنوعی دسترسی داشته باشید.
+          پلن متناسب با نیاز خود را انتخاب کنید و بدون محدودیت به مسیرهای یادگیری و دستیار هوش مصنوعی دسترسی داشته باشید.
         </p>
 
         {/* Billing Toggle */}
