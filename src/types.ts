@@ -47,14 +47,4 @@ export interface UserProfile {
   painPoint?: string;
 }
 
-export const DEFAULT_USER: UserProfile = {
-  id: 'user-1',
-  name: 'کاربر گرامی',
-  email: 'user@kodevra.ai',
-  roleTitle: 'توسعه‌دهنده نرم‌افزار',
-  goal: 'تسلط بر توسعه نرم‌افزار و یادگیری هوش مصنوعی',
-  avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-  activeCourseId: 'course-1',
-  progressPercent: 45,
-  streakDays: 5,
-};
+export type Persona = UserProfile;

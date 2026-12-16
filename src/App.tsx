@@ -9,7 +9,6 @@ import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
 import { AssessmentModal } from './components/AssessmentModal';
-import { DEFAULT_USER } from './types';
 
 export default function App() {
   const [currentPersonaId, setCurrentPersonaId] = useState<PersonaId>('ali');
