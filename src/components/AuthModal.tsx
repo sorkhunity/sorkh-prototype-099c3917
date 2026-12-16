@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { X, User, Mail, Lock, Sparkles, LogIn, UserPlus } from 'lucide-react';
-import { Persona } from '../types';
+import { UserProfile } from '../types';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onLoginSuccess: (user: Persona) => void;
+  onLoginSuccess: (user: UserProfile) => void;
 }
 
 export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {

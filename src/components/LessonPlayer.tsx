@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Play, CheckCircle2, Lock, Send, Sparkles, Code, BookOpen, ArrowRight, MessageSquare, Bot, User, RefreshCw, AlertCircle } from 'lucide-react';
-import { Course, Lesson, AiChatMessage, Persona } from '../types';
+import { Course, Lesson, AiChatMessage } from '../types';
 import { ai, db } from '../lib/db';
 
 interface LessonPlayerProps {

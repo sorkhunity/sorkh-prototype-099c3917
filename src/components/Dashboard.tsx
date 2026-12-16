@@ -4,7 +4,7 @@ import {
   Play, TrendingUp, Zap, Calendar, MessageSquare, Terminal, ChevronLeft,
   Flame, Target, Star
 } from 'lucide-react';
-import { Course, Persona, UserProfile } from '../types';
+import { Course, UserProfile } from '../types';
 
 interface DashboardProps {
   user: UserProfile;

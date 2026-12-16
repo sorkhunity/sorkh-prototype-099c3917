@@ -32,6 +32,8 @@ export interface AiChatMessage {
   sender: 'user' | 'ai';
   text: string;
   timestamp: string;
+  codeSnippet?: string;
+  errorExplanation?: string;
 }
 
 export type UserProfile = {
@@ -55,7 +57,7 @@ export type UserProfile = {
   needsProfile?: boolean;
 };
 
-export type Persona = UserProfile;
+
 
 export const DEFAULT_USER: UserProfile = {
   id: 'user-default',
@@ -69,4 +71,4 @@ export const DEFAULT_USER: UserProfile = {
   streakDays: 5,
 };
 
-export const PERSONAS: UserProfile[] = [DEFAULT_USER];
+

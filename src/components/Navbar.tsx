@@ -50,6 +50,18 @@ export function Navbar({ currentUser = {}, activeTab, onTabChange, onOpenAssessm
           </button>
           
           <button
+            onClick={() => onTabChange?.('ai-assistant')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
+              activeTab === 'ai-assistant'
+                ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-md shadow-amber-500/30'
+                : 'text-amber-300 hover:text-white hover:bg-amber-500/10 border border-amber-500/30'
+            }`}
+          >
+            <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
+            دستیار هوشمند
+          </button>
+          
+          <button
             onClick={() => onTabChange?.('catalog')}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === 'catalog' || activeTab === 'lesson'
