@@ -13,7 +13,7 @@ interface NavbarProps {
   onLogout: () => void;
 }
 
-export function Navbar({ currentUser, activeTab, onTabChange, onOpenAssessment, isLoggedIn, onLoginClick, onLogout }: NavbarProps) {
+export function Navbar({ currentUser = {}, activeTab, onTabChange, onOpenAssessment, isLoggedIn, onLoginClick, onLogout }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
@@ -94,7 +94,7 @@ export function Navbar({ currentUser, activeTab, onTabChange, onOpenAssessment, 
                   <UserIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="block text-sm font-bold text-white leading-none">{currentPersona.name}</span>
+                  <span className="block text-sm font-bold text-white leading-none">{currentUser.name}</span>
                   <span className="block text-[10px] text-[#F3F4F6]/70 mt-1">حساب کاربری فعال</span>
                 </div>
               </button>

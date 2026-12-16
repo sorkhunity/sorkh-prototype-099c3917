@@ -46,5 +46,3 @@ export interface UserProfile {
   streakDays: number;
   painPoint?: string;
 }
-
-export type Persona = UserProfile;

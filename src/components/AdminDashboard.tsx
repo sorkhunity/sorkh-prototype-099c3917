@@ -15,6 +15,8 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
   const [subscriptions, setSubscriptions] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<'orgs' | 'users'>('orgs');
 
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
     checkAdminAndLoad();
   }, []);
@@ -22,8 +24,8 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
   const checkAdminAndLoad = async () => {
     try {
       setLoading(true);
+      setError(null);
       const me = await auth.me();
-      // Check if logged in user is admin email or has owner role
       const isUserAdmin = me?.user?.email?.toLowerCase() === 'admin@kodevra.ai' || me?.role === 'owner' || localStorage.getItem('kodevra_is_admin') === 'true';
       
       if (!isUserAdmin) {
@@ -34,19 +36,17 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
 
       setIsAdmin(true);
 
-      // Load organization requests
       const orgs = await db.list('organization_requests', { order: { field: 'created_at', dir: 'desc' } });
       setOrgRequests(orgs);
 
-      // Load users
       const allUsers = await db.list('users', { order: { field: 'created_at', dir: 'desc' } });
       setUsers(allUsers);
 
-      // Load subscriptions
       const subs = await db.list('subscriptions', { order: { field: 'created_at', dir: 'desc' } });
       setSubscriptions(subs);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load admin data:', err);
+      setError(err?.message || 'خطا در بارگذاری اطلاعات مدیریت. لطفاً مجدداً تلاش کنید.');
     } finally {
       setLoading(false);
     }
@@ -63,7 +63,7 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
       setIsAdmin(true);
       checkAdminAndLoad();
     } else {
-      alert('اطلاعات ورود ادمین نادرست است. (ایمیل: admin@kodevra.ai / رمز: kodevra2025)');
+      setError('اطلاعات ورود ادمین نادرست است. (ایمیل: admin@kodevra.ai / رمز: kodevra2025)');
     }
   };
 
@@ -71,18 +71,17 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
     try {
       await db.update('organization_requests', id, { status: newStatus });
       setOrgRequests(prev => prev.map(o => o.id === id ? { ...o, status: newStatus } : o));
-    } catch (err) {
-      console.error('Failed to update request status', err);
+    } catch (err: any) {
+      setError(err?.message || 'خطا در به‌روزرسانی وضعیت درخواست');
     }
   };
 
   const handleDeleteUser = async (id: string) => {
-    if (!confirm('آیا از حذف این کاربر اطمینان دارید؟')) return;
     try {
       await db.remove('users', id);
       setUsers(prev => prev.filter(u => u.id !== id));
-    } catch (err) {
-      console.error('Failed to delete user', err);
+    } catch (err: any) {
+      setError(err?.message || 'خطا در حذف کاربر');
     }
   };
 
@@ -90,6 +89,33 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center text-indigo-300">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#6366F1]"></div>
+      </div>
+    );
+  }
+
+  if (error && !isAdmin) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-20 text-center">
+        <div className="bg-[#131135] rounded-3xl p-8 border border-rose-500/30 shadow-2xl">
+          <div className="w-16 h-16 bg-rose-500/20 text-rose-400 rounded-2xl mx-auto flex items-center justify-center mb-6 border border-rose-500/30">
+            <ShieldAlert className="w-8 h-8" />
+          </div>
+          <h2 className="text-xl font-black text-white mb-2">خطا در ارتباط با سرور</h2>
+          <p className="text-sm text-rose-300 mb-6">{error}</p>
+          <button
+            onClick={checkAdminAndLoad}
+            className="w-full py-3 bg-[#6366F1] hover:bg-indigo-600 text-white font-bold rounded-xl transition text-sm mb-3"
+          >
+            تلاش مجدد
+          </button>
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-xs text-indigo-300 hover:text-white transition"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>بازگشت به سایت</span>
+          </button>
+        </div>
       </div>
     );
   }
@@ -104,6 +130,12 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
           <h1 className="text-2xl font-black text-white mb-2">ورود به پنل مدیریت KODEVRA</h1>
           <p className="text-sm text-indigo-300 mb-6">این بخش مخصوص مدیران سیستم است. لطفاً با حساب کاربری مدیریت وارد شوید.</p>
           
+          {error && (
+            <div className="mb-4 p-3 bg-rose-500/20 border border-rose-500/40 rounded-xl text-xs text-rose-200">
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleAdminLogin} className="space-y-4 text-start">
             <div>
               <label className="block text-xs font-bold text-indigo-200 mb-1">ایمیل مدیریت</label>
@@ -181,6 +213,13 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
           </button>
         </div>
       </div>
+
+      {error && (
+        <div className="mb-6 p-4 bg-rose-500/20 border border-rose-500/40 rounded-2xl text-sm text-rose-200 flex items-center justify-between">
+          <span>{error}</span>
+          <button onClick={() => setError(null)} className="text-xs underline">بستن</button>
+        </div>
+      )}
 
       {activeTab === 'orgs' ? (
         <AdminOrgTable orgRequests={orgRequests} onUpdateStatus={handleUpdateOrgStatus} />
