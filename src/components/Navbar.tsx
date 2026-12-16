@@ -211,7 +211,7 @@ export function Navbar({ currentPersona = {}, onSwitchPersona, activeTab, onTabC
             ) : (
               <button
                 onClick={() => { onLoginClick?.(); setMobileMenuOpen(false); }}
-                className="w-full text-center px-4 py-3 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#1E1B4B] flex items-center justify-center gap-2 shadow-md"
+                className="w-full text-center px-4 py-3 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#FFFFFF] flex items-center justify-center gap-2 shadow-md"
               >
                 <LogIn className="w-4 h-4" />
                 ورود / ثبت‌نام

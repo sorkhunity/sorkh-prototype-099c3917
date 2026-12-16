@@ -1,170 +1,172 @@
 import React from 'react';
-import { Sparkles, Brain, CheckCircle2, ArrowRight, BookOpen, MessageSquareCode, ShieldCheck, Star } from 'lucide-react';
+import { Sparkles, ArrowRight, Play, CheckCircle2, Code2, ShieldCheck, Terminal, Cpu, Award } from 'lucide-react';
 import { Persona } from '../types';
 
 interface LandingPageProps {
+  currentPersona: Persona;
   onStartAssessment: () => void;
   onExploreCourses: () => void;
-  currentPersona: Persona;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment, onExploreCourses, currentPersona = {} }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ currentPersona = {}, onStartAssessment, onExploreCourses }) => {
   return (
-    <div className="min-h-dvh bg-[#1E1B4B] text-[#F3F4F6] flex flex-col justify-between selection:bg-[#6366F1] selection:text-white">
-      
+    <div className="space-y-16 pb-20">
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="relative overflow-hidden pt-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/40 via-transparent to-transparent pointer-events-none rounded-3xl" />
         
-        <div className="lg:col-span-7 space-y-8 text-start">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#6366F1] text-xs font-bold animate-pulse">
-            <Sparkles className="w-4 h-4" />
-            <span>پلتفرم تخصصی آموزش برنامه‌نویسی سی‌شارپ و .NET با AI</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.2]">
-            تخصصی‌ترین دوره <span className="text-[#6366F1]">سی‌شارپ (.NET Core)</span> و دنیای کدنویسی
-          </h1>
-
-          <p className="text-lg text-indigo-200/90 leading-relaxed max-w-2xl">
-            خدمات اصلی kodevra.ai آموزش جامع و حرفه‌ای برنامه‌نویسی سی‌شارپ (.NET) همراه با سایر زبان‌های محبوب (پایتون، جاوااسکریپت و موبایل) است. با آزمون هوشمند و دستیار رفع خطای فارسی، به یک توسعه‌دهنده ارشد تبدیل شوید.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-            <button
-              onClick={onStartAssessment}
-              className="px-8 py-4 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white font-extrabold text-base shadow-xl shadow-[#6366F1]/30 transition flex items-center justify-center gap-3 group"
-            >
-              <span>شروع تست تعیین سطح هوشمند</span>
-              <ArrowRight className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            </button>
-
-            <button
-              onClick={onExploreCourses}
-              className="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-[#6366F1]/40 text-indigo-100 font-bold text-base transition flex items-center justify-center gap-2"
-            >
-              <BookOpen className="w-5 h-5 text-[#6366F1]" />
-              <span>مشاهده دوره‌های سی‌شارپ و سایر زبان‌ها</span>
-            </button>
-          </div>
-
-          {/* Social Proof */}
-          <div className="pt-6 border-t border-indigo-950 flex flex-wrap items-center gap-6 text-sm text-indigo-300">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-              <span>مسیر اختصاصی {currentPersona.name || 'کاربر عزیز'} ({currentPersona.goal || 'توسعه‌دهنده C#'})</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          {/* Left Text Content */}
+          <div className="lg:col-span-7 space-y-6 text-start">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-indigo-900/60 border border-[#6366F1]/40 text-indigo-200 text-xs font-bold shadow-lg">
+              <Sparkles className="w-4 h-4 text-[#F3F4F6] animate-pulse" />
+              <span>پلتفرم هوشمند آموزش برنامه‌نویسی با AI</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
-              <span>امتیاز ۴.۹ از ۵ در دوره‌های تخصصی سی‌شارپ</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Hero Visual Card / Tech Artwork for C# */}
-        <div className="lg:col-span-5 relative">
-          <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#6366F1] to-indigo-800 opacity-30 blur-xl"></div>
-          
-          <div className="relative bg-[#1E1B4B]/90 border border-[#6366F1]/40 rounded-3xl p-6 shadow-2xl backdrop-blur-xl space-y-6">
-            
-            {/* Top Bar inside card */}
-            <div className="flex items-center justify-between pb-4 border-b border-indigo-900/60">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500"></div>
-                <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+              برنامه‌نویسی رو با مسیر خودت یاد بگیر!
+            </h1>
+
+            <p className="text-base sm:text-lg text-indigo-200 leading-relaxed max-w-2xl font-medium">
+              KODEVRA سطح تو رو می‌شناسه، مسیر یادگیری اختصاصی می‌سازه و با هوش مصنوعی تا ساخت اولین پروژه واقعی همراهته.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                onClick={onStartAssessment}
+                className="px-8 py-4 rounded-2xl bg-[#F3F4F6] text-[#1E1B4B] hover:bg-white font-black text-base shadow-2xl shadow-indigo-900/50 transition flex items-center gap-3 group"
+              >
+                <span>شروع رایگان</span>
+                <ArrowRight className="w-5 h-5 rotate-180 group-hover:-translate-x-1 transition" />
+              </button>
+
+              <button
+                onClick={onExploreCourses}
+                className="px-8 py-4 rounded-2xl bg-indigo-900/60 hover:bg-indigo-900 border border-[#6366F1]/50 text-white font-bold text-base transition flex items-center gap-2"
+              >
+                <Play className="w-4 h-4 fill-white" />
+                <span>آشنایی با امکانات</span>
+              </button>
+            </div>
+
+            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#6366F1]/30 max-w-lg">
+              <div>
+                <p className="text-2xl font-black text-white">+۱۵,۰۰۰</p>
+                <p className="text-xs text-indigo-300">دانشجوی فعال</p>
               </div>
-              <span className="text-xs font-mono text-indigo-400">Program.cs (C# .NET 8)</span>
-            </div>
-
-            {/* Code Snippet Example for C# */}
-            <div className="bg-[#131135] p-4 rounded-xl border border-indigo-950 font-mono text-xs text-indigo-200 space-y-2 overflow-x-auto">
-              <div className="text-indigo-400">// دوره پرچم‌دار سی‌شارپ - Web API & Entity Framework</div>
-              <div><span className="text-purple-400">public record</span> <span className="text-blue-400">StudentDto</span>(<span className="text-amber-300">int</span> Id, <span className="text-amber-300">string</span> Name, <span className="text-amber-300">string</span> Track);</div>
-              <div className="text-emerald-300">var student = <span className="text-purple-400">new</span> StudentDto(1, <span className="text-amber-300">"علی"</span>, <span className="text-amber-300">"C# .NET Advanced"</span>);</div>
-              <div className="text-rose-400 font-bold mt-2">Console.WriteLine($&quot;خوش آمدی &#123;student.Name&#125; به دوره‌های سی‌شارپ kodevra&quot;);</div>
-            </div>
-
-            {/* AI Coach response */}
-            <div className="bg-[#6366F1]/15 p-4 rounded-xl border border-[#6366F1]/40 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#6366F1]">
-                <MessageSquareCode className="w-4 h-4" />
-                <span>دستیار هوش مصنوعی C# & .NET</span>
+              <div>
+                <p className="text-2xl font-black text-white">#C و AI</p>
+                <p className="text-xs text-indigo-300">تکنولوژی‌های پیشرفته</p>
               </div>
-              <p className="text-xs text-indigo-100 leading-relaxed">
-                آفرین! استفاده از <code className="bg-indigo-950 px-1.5 py-0.5 rounded text-amber-300 font-mono">record</code> در C# 10+ برای انتقال داده‌ها بسیار بهینه است. کد شما بدون خطا کامپایل شد.
-              </p>
-              <div className="bg-indigo-950 p-2.5 rounded font-mono text-[11px] text-emerald-300">
-                Status: Build Successful (0 Errors, 0 Warnings)
+              <div>
+                <p className="text-2xl font-black text-white">۹۸٪</p>
+                <p className="text-xs text-indigo-300">رضایت کاربران</p>
               </div>
             </div>
+          </div>
 
-            {/* Floating Persona Badge */}
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#6366F1] flex items-center justify-center font-bold text-white shadow-md">
-                  {currentPersona.name?.[0] || 'ک'}
+          {/* Right Preview Dashboard Mockup */}
+          <div className="lg:col-span-5">
+            <div className="bg-indigo-950/80 border-2 border-[#6366F1]/50 rounded-3xl p-6 shadow-2xl shadow-[#6366F1]/20 space-y-6 relative backdrop-blur-xl">
+              <div className="absolute -top-3 -right-3 px-3 py-1 bg-[#6366F1] text-white text-[11px] font-black rounded-xl shadow-lg">
+                پیش‌نمایش زنده داشبورد
+              </div>
+
+              {/* User Profile Header in Mockup */}
+              <div className="flex items-center justify-between pb-4 border-b border-[#6366F1]/30">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-[#6366F1] flex items-center justify-center text-white font-black text-lg shadow-lg shadow-[#6366F1]/40">
+                    {currentPersona.name?.[0] || 'ک'}
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-black text-white">{currentPersona.name || 'کاربر گرامی'}</h4>
+                    <p className="text-xs text-indigo-300">سطح: {currentPersona.level || 'پیشرفته'}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-sm text-white">{currentPersona.name || 'دانشجوی سی‌شارپ'}</h4>
-                  <p className="text-xs text-indigo-300">توسعه‌دهنده .NET • {currentPersona.streak || 7} روز استریک</p>
+                <div className="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                  استریک فعال 🔥
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
-                پرچم‌دار C#
-              </span>
-            </div>
 
-          </div>
-        </div>
-
-      </main>
-
-      {/* Features Grid */}
-      <section className="bg-[#131135] py-20 border-t border-indigo-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-4">
-            <h2 className="text-3xl font-extrabold text-white">خدمات تخصصی آموزش سی‌شارپ و سایر زبان‌ها</h2>
-            <p className="text-indigo-300 text-sm">از مبانی شیءگرایی در C# تا معماری Microservices و پیاده‌سازی APIهای سازمانی.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div className="bg-[#1E1B4B] p-8 rounded-2xl border border-[#6366F1]/30 space-y-4 shadow-xl">
-              <div className="w-12 h-12 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/50 flex items-center justify-center text-[#6366F1]">
-                <Brain className="w-6 h-6" />
+              {/* Active Course Card Preview */}
+              <div className="bg-indigo-900/40 border border-[#6366F1]/40 rounded-2xl p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#F3F4F6] px-2.5 py-1 rounded-lg bg-[#6366F1]/30">
+                    دوره پرچمدار
+                  </span>
+                  <span className="text-xs font-bold text-indigo-300">۶۵٪ پیشرفت</span>
+                </div>
+                <h5 className="text-base font-black text-white">برنامه‌نویسی پیشرفته با #C و دات‌نت</h5>
+                
+                {/* Progress bar */}
+                <div className="w-full h-2.5 bg-indigo-950 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#F3F4F6] rounded-full" style={{ width: '65%' }}></div>
+                </div>
               </div>
-              <h3 className="text-xl font-bold text-white">تسلط کامل بر C# و .NET</h3>
-              <p className="text-sm text-indigo-200/80 leading-relaxed">
-                آموزش جامع سی‌شارپ از مقدماتی تا پیشرفته، LINQ، Entity Framework Core و ساخت وب‌سرویس‌های مقیاس‌پذیر ASP.NET Core.
-              </p>
-            </div>
 
-            <div className="bg-[#1E1B4B] p-8 rounded-2xl border border-[#6366F1]/30 space-y-4 shadow-xl">
-              <div className="w-12 h-12 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/50 flex items-center justify-center text-[#6366F1]">
-                <MessageSquareCode className="w-6 h-6" />
+              {/* Quick AI Assistant Box */}
+              <div className="bg-indigo-950/90 border border-[#6366F1]/40 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6]">
+                  <Sparkles className="w-4 h-4 text-[#F3F4F6]" />
+                  <span>دستیار هوش مصنوعی KODEVRA</span>
+                </div>
+                <p className="text-xs text-indigo-200 leading-relaxed">
+                  «سلام! کد شما در متد LINQ بهینه‌تر شد. آماده‌ایم سراغ درس بعدی بریم؟»
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-white">دوره‌های مکمل (پایتون، JS، موبایل)</h3>
-              <p className="text-sm text-indigo-200/80 leading-relaxed">
-                در کنار تخصص اصلی سی‌شارپ، به دوره‌های هوش مصنوعی با پایتون، فرانت‌اند با React و توسعه اپلیکیشن موبایل دسترسی دارید.
-              </p>
-            </div>
 
-            <div className="bg-[#1E1B4B] p-8 rounded-2xl border border-[#6366F1]/30 space-y-4 shadow-xl">
-              <div className="w-12 h-12 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/50 flex items-center justify-center text-[#6366F1]">
-                <ShieldCheck className="w-6 h-6" />
+              <div className="pt-2 flex justify-between items-center text-xs text-indigo-300">
+                <span>مسیر یادگیری شخصی‌سازی شده</span>
+                <span className="text-white font-bold flex items-center gap-1">
+                  مشاهده جزئیات <ArrowRight className="w-3.5 h-3.5 rotate-180" />
+                </span>
               </div>
-              <h3 className="text-xl font-bold text-white">مربی هوشمند و کدریویو</h3>
-              <p className="text-sm text-indigo-200/80 leading-relaxed">
-                کدهای سی‌شارپ و سایر زبان‌های خود را به مربی هوشمند بسپارید تا با استاندارد مایکروسافت خطایابی و بهینه‌سازی کند.
-              </p>
             </div>
-
           </div>
-
         </div>
       </section>
 
+      {/* Features Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center space-y-3">
+          <h2 className="text-2xl sm:text-4xl font-black text-white">چرا KODEVRA بهترین انتخاب شماست؟</h2>
+          <p className="text-sm text-indigo-200 max-w-xl mx-auto">
+            ترکیبی بی‌نظیر از آموزش تخصصی #C و سایر زبان‌ها، تست هوشمند و مربی هوش مصنوعی
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Terminal className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">مسیر اختصاصی #C و دات‌نت</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              آموزش جامع و پروژه‌محور زبان سی‌شارپ از سطح مقدماتی تا معماری سازمانی و پلتفرم‌های ابری.
+            </p>
+          </div>
+
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Cpu className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">دستیار رفع باگ هوشمند</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              هر زمان در کدهای خود به خطا خوردید، مربی AI خطاهای شما را تحلیل کرده و راهکار بهینه را ارائه می‌دهد.
+            </p>
+          </div>
+
+          <div className="bg-indigo-950/60 border border-[#6366F1]/40 rounded-3xl p-6 sm:p-8 space-y-4 hover:border-[#6366F1] transition shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1] flex items-center justify-center text-[#F3F4F6]">
+              <Award className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-black text-white">ورود سریع به بازار کار</h3>
+            <p className="text-xs text-indigo-200 leading-relaxed">
+              ساخت پروژه‌های واقعی، گیت‌هاب فعال و رزومه‌ساز حرفه‌ای برای استخدام تضمینی در شرکت‌های برتر.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -1,134 +1,93 @@
-import { Persona, Course, Lesson } from '../types';
+import { Course, Lesson } from '../types';
 
-export const INITIAL_PERSONAS: Persona[] = [
-  {
-    id: 'ali',
-    name: 'کاربر عزیز',
-    age: 22,
-    roleTitle: 'توسعه‌دهنده ارشد آینده سی‌شارپ (.NET)',
-    goal: 'تسلط کامل بر برنامه‌نویسی سی‌شارپ و معماری مدرن نرم‌افزار',
-    painPoint: 'نیاز به راهنمایی دقیق، رفع خطای کدها و ساخت پروژه‌های سازمانی',
-    avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    activeCourseId: 'course-csharp',
-    progressPercent: 55,
-    streakDays: 7
-  },
-  {
-    id: 'sara',
-    name: 'سارا',
-    age: 26,
-    roleTitle: 'مهندس نرم‌افزار و علاقه‌مند به بک‌اند',
-    goal: 'یادگیری پیشرفته سی‌شارپ و وب‌پیمایش .NET Core',
-    painPoint: 'نبود مربی یا راهنمای رفع باگ در ساعت‌های پایانی شب',
-    avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    activeCourseId: 'course-csharp',
-    progressPercent: 70,
-    streakDays: 12
-  }
-];
-
-export const INITIAL_COURSES: Course[] = [
-  {
-    id: 'course-csharp',
-    title: 'دوره جامع و تخصصی برنامه‌نویسی سی‌شارپ (C#) و .NET Core',
-    slug: 'csharp-dotnet-mastery',
-    category: 'csharp_backend',
-    level: 'intermediate',
-    description: 'دوره پرچم‌دارkodevra.ai: آموزش جامع و تخصصی سی‌شارپ از مقدماتی تا پیشرفته، LINQ، Entity Framework Core، معماری Clean Architecture و ساخت وب‌سرویس‌های مقیاس‌پذیر Web API.',
-    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    totalLessons: 32,
-    completedLessons: 14,
-    duration: '۴۸ ساعت',
-    rating: 4.98,
-    instructor: 'مهندس رضا مهدوی (متخصص ارشد .NET)'
-  },
+export const COURSES: Course[] = [
   {
     id: 'course-1',
-    title: 'جاوااسکریپت و فرانت‌اند مدرن (React & Next.js)',
-    slug: 'javascript-mastery',
-    category: 'web_dev',
-    level: 'beginner',
-    description: 'یادگیری اصولی جاوااسکریپت از صفر، ریکت، کامپوننت‌نویسی پیشرفته و ساخت برنامه‌های وب تعاملی در کنار پلتفرم سی‌شارپ.',
+    title: 'برنامه‌نویسی پیشرفته با #C و دات‌نت',
+    slug: 'csharp-advanced',
+    category: 'سی‌شارپ و دات‌نت',
+    level: 'advanced',
+    description: 'تسلط کامل بر مفاهیم پیشرفته سی‌شارپ، LINQ، برنامه‌نویسی ناهمگام و معماری میکروسرویس در دات‌نت.',
     coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    totalLessons: 18,
-    completedLessons: 8,
-    duration: '۲۴ ساعت',
+    totalLessons: 24,
+    completedLessons: 16,
+    duration: '۴۲ ساعت',
     rating: 4.9,
-    instructor: 'دکتر امین راد'
+    instructor: 'مهندس رضایی',
   },
   {
     id: 'course-2',
-    title: 'پایتون و هوش مصنوعی کاربردی (Python & AI)',
-    slug: 'python-ai',
-    category: 'ai_data',
-    level: 'intermediate',
-    description: 'آموزش پایتون، کتابخانه‌های هوش مصنوعی و اتصال مدل‌های هوشمند به بک‌اندهای سازمانی.',
+    title: 'معماری پاک و طراحی الگوها (Design Patterns)',
+    slug: 'clean-architecture',
+    category: 'معماری نرم‌افزار',
+    level: 'advanced',
+    description: 'یادگیری اصول SOLID، Clean Architecture و پیاده‌سازی الگوهای طراحی در پروژه‌های تجاری.',
     coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    totalLessons: 24,
-    completedLessons: 17,
-    duration: '۳۲ ساعت',
+    totalLessons: 18,
+    completedLessons: 6,
+    duration: '۲۸ ساعت',
+    rating: 4.8,
+    instructor: 'دکتر علوی',
+  },
+  {
+    id: 'course-3',
+    title: 'هوش مصنوعی و یادگیری ماشین با پایتون',
+    slug: 'ai-python',
+    category: 'هوش مصنوعی',
+    level: 'intermediate',
+    description: 'آشنایی با کتابخانه‌های هوش مصنوعی، ساخت مدل‌های پیش‌بینی و اتصال LLM به برنامه‌ها.',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    totalLessons: 30,
+    completedLessons: 10,
+    duration: '۵۰ ساعت',
     rating: 4.95,
-    instructor: 'سارا ناصری'
-  }
+    instructor: 'تیم تخصصی KODEVRA',
+  },
+  {
+    id: 'course-4',
+    title: 'توسعه وب مدرن با React و TypeScript',
+    slug: 'react-ts',
+    category: 'فرانت‌اند',
+    level: 'intermediate',
+    description: 'ساخت اپلیکیشن‌های تک‌صفحه‌ای سریع، امن و مقیاس‌پذیر با ری‌اکت و تایپ‌اسکریپت.',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    totalLessons: 22,
+    completedLessons: 4,
+    duration: '۳۶ ساعت',
+    rating: 4.7,
+    instructor: 'سارا کریمی',
+  },
 ];
 
-export const INITIAL_LESSONS: Lesson[] = [
+export const LESSONS: Lesson[] = [
   {
-    id: 'les-cs-1',
-    course_id: 'course-csharp',
-    title: 'مبانی سی‌شارپ (C#) و آشنایی با CLR و .NET Runtime',
-    duration: '۳۰ دقیقه',
+    id: 'lesson-1',
+    course_id: 'course-1',
+    title: 'مقدمه‌ای بر LINQ و کوئری‌نویسی پیشرفته',
+    duration: '۴۵ دقیقه',
     type: 'video',
     completed: true,
-    content: 'در این درس تخصصی، معماری دات‌نت، کامپایل کد به Intermediate Language (IL) و اصول تعریف متغیرها و انواع داده‌ها در C# را می‌آموزید.',
-    codeSnippet: 'using System;\\n\\nnamespace KodevraApp {\\n    class Program {\\n        static void Main(string[] args) {\\n            Console.WriteLine(\"سلام! به دوره تخصصی سی‌شارپ kodevra.ai خوش آمدید.\");\\n        }\\n    }\\n}'
+    content: 'در این درس یاد می‌گیرید چگونه با استفاده از LINQ to Objects و Deferred Execution داده‌ها را به بهینه‌ترین شکل ممکن کوئری بزنید.',
+    codeSnippet: `var query = from customer in customers\\n           where customer.Orders.Count > 5\\n           orderby customer.Name\\n           select new { customer.Name, customer.Orders.Count };\\n\\nforeach(var item in query) {\\n    Console.WriteLine($\"Customer: {item.Name}\");\\n}`,
   },
   {
-    id: 'les-cs-2',
-    course_id: 'course-csharp',
-    title: 'برنامه‌نویسی شیءگرا (OOP) در سی‌شارپ: کلاس‌ها و ارث‌بری',
-    duration: '۴۵ دقیقه',
+    id: 'lesson-2',
+    course_id: 'course-1',
+    title: 'مدیریت حافظه و Garbage Collection در دات‌نت',
+    duration: '۶۰ دقیقه',
     type: 'exercise',
     completed: true,
-    content: 'شیءگرایی ستون فقرات سی‌شارپ است. در این جلسه مفهوم Inheritance، Polymorphism و Encapsulation را پیاده‌سازی می‌کنیم.',
-    codeSnippet: 'public abstract class Course {\\n    public string Title { get; set; }\\n    public abstract void PrintInfo();\\n}\\n\\npublic class CSharpCourse : Course {\\n    public override void PrintInfo() {\\n        Console.WriteLine($\"دوره: {Title}\");\\n    }\\n}'
+    content: 'آشنایی با نسل‌های مختلف حافظه (Gen 0, 1, 2) و جلوگیری از Memory Leak در اپلیکیشن‌های سنگین سازمانی.',
+    codeSnippet: `public class ResourceHolder : IDisposable {\\n    private bool disposed = false;\\n    public void Dispose() {\\n        Dispose(true);\\n        GC.SuppressFinalize(this);\\n    }\\n    protected virtual void Dispose(bool disposing) {\\n        if (!disposed) {\\n            if (disposing) { /* Free managed resources */ }\\n            disposed = true;\\n        }\\n    }\\n}`,
   },
   {
-    id: 'les-cs-3',
-    course_id: 'course-csharp',
-    title: 'کار با LINQ و کوئری‌نویسی پیشرفته روی کلکسیون‌ها',
+    id: 'lesson-3',
+    course_id: 'course-1',
+    title: 'برنامه‌نویسی ناهمگام (Async/Await) در مقیاس وسیع',
     duration: '۵۰ دقیقه',
     type: 'video',
     completed: false,
-    content: 'LINQ قدرت فوق‌العاده‌ای به سی‌شارپ برای فیلتر، مرتب‌سازی و جستجوی داده‌ها می‌دهد. با متون Lambda Expressions آشنا شوید.',
-    codeSnippet: 'using System.Collections.Generic;\\nusing System.Linq;\\n\\nvar scores = new List<int> { 85, 92, 78, 95, 60 };\\nvar topScores = scores.Where(s => s > 80).OrderByDescending(s => s).ToList();\\nforeach(var score in topScores) {\\n    Console.WriteLine(score);\\n}'
+    content: 'چگونگی استفاده درست از Task و ValueTask و اجتناب از Deadlock در برنامه‌های وب ASP.NET Core.',
+    codeSnippet: `public async Task<UserData> FetchUserDataAsync(int userId) {\\n    using var client = new HttpClient();\\n    var response = await client.GetFromJsonAsync<UserData>($\"https://api.local/users/{userId}\");\\n    return response ?? new UserData();\\n}`,
   },
-  {
-    id: 'les-cs-4',
-    course_id: 'course-csharp',
-    title: 'ساخت Web API با ASP.NET Core و Entity Framework',
-    duration: '۶۰ دقیقه',
-    type: 'exercise',
-    completed: false,
-    content: 'نحوه ساخت کنترلرها، اتصال به دیتابیس SQL Server با ORM محبوب Entity Framework Core و پیاده‌سازی متدهای CRUD.',
-    codeSnippet: '[ApiController]\\n[Route(\"api/[controller]\")]\\npublic class StudentsController : ControllerBase {\\n    [HttpGet]\\n    public IActionResult GetStudents() {\\n        return Ok(new[] { \"علی\", \"سارا\", \"رضا\" });\\n    }\\n}'
-  },
-  {
-    id: 'les-1',
-    course_id: 'course-1',
-    title: 'آشنایی با متغیرها و انواع داده‌ها در JS',
-    duration: '۲۵ دقیقه',
-    type: 'video',
-    completed: true,
-    content: 'در این درس یاد می‌گیرید چگونه متغیرها را با let، const و var تعریف کنید.',
-    codeSnippet: 'const greeting = \"سلام kodevra.ai\";\\nconsole.log(greeting);'
-  }
 ];
-
-export const PERSONAS = INITIAL_PERSONAS;
-export const COURSES = INITIAL_COURSES;
-export const LESSONS = INITIAL_LESSONS;
-
-export async function initializeDatabase() {
-  return true;
-}

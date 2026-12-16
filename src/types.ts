@@ -1,18 +1,3 @@
-export type PersonaId = 'ali' | 'sara';
-
-export interface Persona {
-  id: PersonaId;
-  name: string;
-  age: number;
-  roleTitle: string;
-  goal: string;
-  painPoint: string;
-  avatar: string;
-  activeCourseId: string;
-  progressPercent: number;
-  streakDays: number;
-}
-
 export interface Lesson {
   id: string;
   course_id: string;
@@ -56,7 +41,6 @@ export interface AiChatMessage {
 
 export interface UserProgress {
   id?: string;
-  persona_id: PersonaId;
   course_id: string;
   progress_percent: number;
   streak_days: number;
@@ -65,8 +49,18 @@ export interface UserProgress {
 
 export interface Subscription {
   id?: string;
-  persona_id: PersonaId;
   plan: 'free' | 'pro' | 'business';
   status: 'active' | 'expired';
   expires_at?: string;
+}
+
+export interface StudentUser {
+  id: string;
+  name: string;
+  email: string;
+  level: string;
+  activeCourseId: string;
+  progressPercent: number;
+  streakDays: number;
+  avatar: string;
 }

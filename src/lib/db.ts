@@ -1,4 +1,3 @@
-import { Persona, Course, Lesson } from '../types';
 
 export const ai = {
   async generate(prompt: string): Promise<string> {

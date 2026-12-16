@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Bell, ExternalLink, X } from "lucide-react";
 import { ORGANIZATION_CATEGORIES, needsQuestions } from "../data/organizations";
 
-type Request = { id: string; organization_name: string; services: string[]; status: string; requester_seen_status: string; owner_note: string; delivery_url: string | null; created_at: string; revision: number; requester_seen_revision: number; phase: string; due_at: string | null; proposal_state: string; rating: number | null; proposal: { scope: string; price: number; currency: string; dueAt: string; support: string; acceptance: string } | null };
+type Request = { requester_name?: string; representative_role?: string; work_email?: string; contact?: string; details?: string; needs?: Record<string, string>; id: string; organization_name: string; services: string[]; status: string; requester_seen_status: string; owner_note: string; delivery_url: string | null; created_at: string; revision: number; requester_seen_revision: number; phase: string; due_at: string | null; proposal_state: string; rating: number | null; proposal: { scope: string; price: number; currency: string; dueAt: string; support: string; acceptance: string } | null };
 type Package = { id:string; name:string; scope:string; price:number; currency:string; days:number; support:string };
 type Message = { id:string;author:string;kind:string;body:string;created_at:string;attachment: {name:string;mime:string;data:string}|null };
 type Db = { list: (name: string, query?: object) => Promise<any[]>; insert: (name: string, item: object) => Promise<Request>; update: (name: string, id: string, patch: object) => Promise<unknown> };
@@ -51,7 +51,7 @@ export function OrganizationRequestForm({ categoryId, organizationId }: { catego
 }
 
 export function OrganizationRequestNotifications() {
-  const [rows, setRows] = useState<Request[]>([]); const [open, setOpen] = useState(false); const [error, setError] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null); const [rows, setRows] = useState<Request[]>([]); const [open, setOpen] = useState(false); const [error, setError] = useState("");
   const [loading, setLoading] = useState(false); const [loaded, setLoaded] = useState(false);
   const dismissed = useRef(new Set<string>()); const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -70,11 +70,12 @@ export function OrganizationRequestNotifications() {
     return () => { cancelled = true; window.clearInterval(timer); window.removeEventListener("organization-requests-changed", load); };
   }, []);
   useEffect(() => { if (open && dialog.current && !dialog.current.open) dialog.current.showModal(); }, [open]);
-  const close = () => { for (const row of rows) dismissed.current.add(row.id + row.revision); setOpen(false); };
+  const close = () => { setSelectedId(null); for (const row of rows) dismissed.current.add(row.id + row.revision); setOpen(false); };
   const markSeen = async (row: Request) => {
     try { await db().update("organization_requests", row.id, { action: "seen" }); setRows((previous) => previous.map((item) => item.id === row.id ? { ...item, requester_seen_status: item.status, requester_seen_revision:item.revision } : item)); }
     catch { setError("ثبت مشاهدهٔ اعلان انجام نشد؛ دوباره تلاش کنید."); }
   };
+  const selected = rows.find(row => row.id === selectedId);
   const unread = rows.filter((row) => row.revision !== row.requester_seen_revision).length;
   return <><button type="button" onClick={() => { setOpen(true); setLoading(!loaded); }} aria-label="درخواست‌های من" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-current/20 px-3 text-sm"><Bell className="size-4" />درخواست‌های من{unread > 0 && <span>{(unread ?? 0).toLocaleString("fa")}</span>}</button>
     {open && createPortal(<dialog ref={dialog} onCancel={(event) => { event.preventDefault(); close(); }} aria-label="اعلان خدمات سازمانی" className="organization-request-dialog fixed inset-0 m-auto max-h-[85dvh] w-[min(620px,calc(100%-2rem))] overflow-y-auto rounded-lg border border-border bg-background p-5 text-foreground" dir="rtl">
@@ -82,7 +83,7 @@ export function OrganizationRequestNotifications() {
       <div className="flex items-center justify-between gap-3"><h2 className="font-bold">درخواست‌های خدمات سازمانی</h2><button type="button" onClick={close} aria-label="بستن اعلان" className="grid size-11 place-items-center"><X className="size-5" /></button></div>
       {loading && <p role="status" className="py-4">در حال دریافت…</p>}{error && <p role="alert" className="py-4 text-sm">{error}</p>}
       {!error && loaded && !rows.length && <p className="py-8 text-sm">هنوز درخواستی ثبت نکرده‌اید.</p>}
-      <div className="mt-4 space-y-5">{rows.map((row) => <article key={row.id} className="border-t border-border pt-4"><h3 className="font-semibold">{row.organization_name}</h3><p className="mt-2 text-sm font-medium">{labels[row.status] || row.status}</p><ul className="mt-2 space-y-1 text-sm">{row.services.map((service) => <li key={service}>{service}</li>)}</ul>{row.owner_note && <p className="mt-3 whitespace-pre-wrap text-sm leading-7">{row.owner_note}</p>}{row.status === "delivered" && row.delivery_url && <a href={row.delivery_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm text-primary-foreground"><ExternalLink className="size-4" />ورود به خدمات سازمان</a>}<RequestDetails row={row}/>{row.revision !== row.requester_seen_revision && <button type="button" onClick={() => void markSeen(row)} className="mt-3 block min-h-11 text-sm underline">مشاهده شد</button>}</article>)}</div>
+      {selected ? <section aria-label="جزئیات درخواست سازمانی" className="mt-4 space-y-4"><button type="button" onClick={() => setSelectedId(null)} className="min-h-11 underline">بازگشت به درخواست‌ها</button><h3 className="font-semibold">{selected.organization_name}</h3><p>{labels[selected.status] || selected.status}</p><dl className="space-y-3"><div><dt>کد پیگیری</dt><dd className="break-all">{selected.id}</dd></div><div><dt>زمان ثبت</dt><dd>{new Date(selected.created_at).toLocaleString("fa-IR")}</dd></div>{[["نام درخواست‌کننده",selected.requester_name],["سمت در سازمان",selected.representative_role],["ایمیل کاری",selected.work_email],["راه تماس",selected.contact],["توضیحات",selected.details]].map(([label,value]) => value ? <div key={label}><dt className="font-semibold">{label}</dt><dd className="whitespace-pre-wrap break-words leading-7">{value}</dd></div> : null)}</dl><h4 className="font-semibold">خدمات انتخاب‌شده</h4><ul className="space-y-2">{(selected.services || []).map(service => <li key={service}>{service}</li>)}</ul>{Object.entries(selected.needs || {}).map(([question,answer]) => <div key={question}><h4 className="font-semibold">{question}</h4><p className="whitespace-pre-wrap break-words leading-7">{answer}</p></div>)}{selected.owner_note && <div><h4 className="font-semibold">توضیح مدیر</h4><p className="whitespace-pre-wrap leading-7">{selected.owner_note}</p></div>}<RequestDetails key={selected.id} row={selected}/></section> : <div className="mt-4 space-y-5">{rows.map((row) => <article key={row.id} className="border-t border-border pt-4"><h3 className="font-semibold">{row.organization_name}</h3><p className="mt-2 text-sm font-medium">{labels[row.status] || row.status}</p><ul className="mt-2 space-y-1 text-sm">{row.services.map((service) => <li key={service}>{service}</li>)}</ul>{row.owner_note && <p className="mt-3 whitespace-pre-wrap text-sm leading-7">{row.owner_note}</p>}{row.status === "delivered" && row.delivery_url && <a href={row.delivery_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm text-primary-foreground"><ExternalLink className="size-4" />ورود به خدمات سازمان</a>}<button type="button" onClick={() => { setSelectedId(row.id); void markSeen(row); }} className="mt-3 block min-h-11 text-sm underline">مشاهده</button></article>)}</div>}
     </dialog>, document.body)}
   </>;
 }

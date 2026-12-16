@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { PERSONAS, COURSES, LESSONS } from './data/mockData';
+import { COURSES, LESSONS } from './data/mockData';
 import { Navbar, Footer } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { Dashboard } from './components/Dashboard';
