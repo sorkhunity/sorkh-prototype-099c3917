@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, ArrowRight, Sparkles, Code2, HelpCircle } from 'lucide-react';
-import { Persona } from '../types';
+import { UserProfile } from '../types';
 
 interface AssessmentModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentPersona: Persona;
+  user?: UserProfile;
   onComplete: (recommendedCourseId: string, level: string) => void;
 }
 
@@ -42,7 +42,7 @@ const ASSESSMENT_QUESTIONS = [
   },
 ];
 
-export const AssessmentModal: React.FC<AssessmentModalProps> = ({ isOpen, onClose, currentPersona = {}, onComplete }) => {
+export const AssessmentModal: React.FC<AssessmentModalProps> = ({ isOpen, onClose, user, onComplete }) => {
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
@@ -133,7 +133,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({ isOpen, onClos
               </div>
               <h4 className="text-xl font-bold text-white">هوش مصنوعی در حال تحلیل پاسخ‌های شماست...</h4>
               <p className="text-xs text-indigo-300 max-w-sm">
-                در حال تنظیم نقشه راه شخصی‌سازی شده برای {currentPersona.name || 'کاربر عزیز'}...
+                در حال تنظیم نقشه راه شخصی‌سازی شده برای {user?.name || 'شما'}...
               </p>
             </div>
           ) : result ? (

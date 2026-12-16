@@ -1,269 +1,435 @@
 import React, { useState } from 'react';
 import { 
-  Flame, Award, BookOpen, CheckCircle2, Clock, ArrowRight, 
-  Sparkles, Play, ShieldCheck, ChevronRight, BarChart3, Code2, Terminal
+  Sparkles, BookOpen, Clock, Award, Bot, ArrowRight, CheckCircle2, 
+  Play, TrendingUp, Zap, Calendar, MessageSquare, Terminal, ChevronLeft,
+  Flame, Target, Star
 } from 'lucide-react';
-import { Persona, Course } from '../types';
+import { Course, Persona, UserProfile } from '../types';
 
 interface DashboardProps {
+  user: UserProfile;
   currentPersona: Persona;
   courses: Course[];
-  onStartLesson: (courseId: string) => void;
+  onOpenCourse: (courseId: string) => void;
+  onOpenAiChat: () => void;
   onOpenAssessment: () => void;
 }
 
-export const Dashboard: React.FC<DashboardProps> = ({ currentPersona = {}, courses = [], onStartLesson, onOpenAssessment }) => {
-  const activeCourse = courses.find(c => c.id === currentPersona.activeCourseId) || courses[0];
-  const [completedItems, setCompletedItems] = useState<Record<string, boolean>>({
-    '1': true,
-    '2': true,
-    '3': currentPersona.id === 'sara'
-  });
+export const Dashboard: React.FC<DashboardProps> = ({ user = {}, currentPersona = {}, courses = [], onOpenCourse, onOpenAiChat, onOpenAssessment }) => {
+  const [selectedTab, setSelectedTab] = useState<'all' | 'today'>('today');
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiResponse, setAiResponse] = useState<string | null>(null);
+  const [isAiLoading, setIsAiLoading] = useState(false);
 
-  const toggleChecklist = (id: string) => {
-    setCompletedItems(prev => ({ ...prev, [id]: !prev[id] }));
+  // Find active course or default to first course
+  const activeCourse = courses.find(c => c.id === user.activeCourseId) || courses[0] || {
+    id: 'course-1',
+    title: 'برنامه‌نویسی پیشرفته با #C و دات‌نت کور',
+    category: 'csharp',
+    level: 'متوسط',
+    description: 'تسلط کامل بر سی‌شارپ، شی‌گرایی و ساخت وب‌سرویس‌های قدرتمند.',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    totalLessons: 24,
+    completedLessons: 16,
+    duration: '۴۲ ساعت',
+    instructor: 'مهندس سالاری',
+  };
+
+  const handleAskAi = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!aiPrompt.trim()) return;
+    setIsAiLoading(true);
+    setAiResponse(null);
+    setTimeout(() => {
+      setAiResponse(`پاسخ معلم هوشمند برای «${aiPrompt}»: برای تسلط بر این مبحث، پیشنهاد می‌شود تمرین‌های متدولوژی async/await در #C را تمرین کرده و مستندات رسمی دات‌نت را مطالعه کنید.`);
+      setIsAiLoading(false);
+      setAiPrompt('');
+    }, 1200);
   };
 
   return (
-    <div className="space-y-8 animate-fade-in pb-16">
+    <div className="min-h-dvh bg-[#1E1B4B] text-[#F3F4F6] pb-16 pt-6 px-4 md:px-8 max-w-7xl mx-auto space-y-8" dir="rtl">
       
-      {/* Welcome & Persona Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#6366F1]/30 via-[#1E1B4B] to-indigo-950 border border-[#6366F1]/40 p-6 md:p-8 shadow-2xl">
-        <div className="absolute -left-16 -bottom-16 w-64 h-64 bg-[#6366F1]/20 rounded-full blur-3xl pointer-events-none" />
-        
+      {/* 1. بخش خوشامدگویی (Welcome) */}
+      <div className="relative overflow-hidden rounded-3xl bg-[#6366F1]/10 border border-[#6366F1]/30 p-6 md:p-8 shadow-2xl backdrop-blur-md">
+        <div className="absolute top-0 end-0 w-96 h-96 bg-[#6366F1]/15 rounded-full blur-3xl pointer-events-none -mt-20 -me-20"></div>
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <img 
-              src={currentPersona.avatar} 
-              alt={currentPersona.name} 
-              className="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border-2 border-[#6366F1] shadow-lg shadow-[#6366F1]/40"
-            />
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#6366F1]/30 text-indigo-200 border border-[#6366F1]/50">
-                  {currentPersona.roleTitle}
-                </span>
-                <span className="text-xs text-indigo-300">هدف: {currentPersona.goal}</span>
-              </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-white">
-                سلام، {currentPersona.name}! خوش برگشتی 🚀
-              </h1>
-              <p className="text-sm text-indigo-200 mt-1">
-                دردسر شما: «{currentPersona.painPoint}» — هوش مصنوعی kodevra اینجا پشتیبان شماست.
-              </p>
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-xs font-bold text-[#F3F4F6]">
+              <Sparkles className="w-3.5 h-3.5 text-[#F3F4F6]" />
+              <span>خوش آمدید، {currentPersona.name || user.name} عزیز</span>
             </div>
+            <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight">
+              سلام {currentPersona.name || user.name.split(' ')[0]}، آماده‌ای ادامه بدیم؟
+            </h1>
+            <p className="text-sm text-[#F3F4F6]/80 max-w-xl leading-relaxed">
+              مسیر یادگیری شما روی «{currentPersona.roleTitle || user.roleTitle}» تنظیم شده است. امروز ۵ روز متوالی مطالعه داشتید!
+            </p>
           </div>
 
-          <div className="flex items-center gap-4 bg-indigo-950/80 border border-[#6366F1]/40 p-4 rounded-2xl backdrop-blur-md">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-                <Flame className="w-7 h-7 fill-amber-400 animate-pulse" />
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#6366F1]/20 border border-[#6366F1]/40">
+              <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+                <Flame className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-xs text-indigo-300 block">استریک روزانه</span>
-                <span className="text-xl font-black text-white">{currentPersona.streakDays} روز متوالی</span>
+                <span className="text-[11px] text-[#F3F4F6]/70 block font-medium">زنجیره مطالعه</span>
+                <span className="text-base font-black text-white">{user.streakDays || 5} روز مداوم</span>
               </div>
             </div>
-            <div className="h-10 w-[1px] bg-indigo-800/80" />
-            <div className="text-center px-2">
-              <span className="text-xs text-indigo-300 block">پیشرفت کل</span>
-              <span className="text-xl font-black text-[#6366F1]">{currentPersona.progressPercent}٪</span>
-            </div>
+
+            <button
+              onClick={onOpenAssessment}
+              className="px-5 py-3.5 rounded-2xl bg-[#F3F4F6] text-[#1E1B4B] hover:bg-white font-bold text-sm shadow-xl transition flex items-center gap-2"
+            >
+              <Target className="w-4 h-4 text-[#6366F1]" />
+              <span>تست تعیین سطح مجدد</span>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Main Grid: Active Course & Dynamic Roadmap */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* Left/Main Column: Active Course Cover & Progress */}
+        {/* Main Column (2 cols) */}
         <div className="lg:col-span-2 space-y-8">
           
-          <div className="bg-[#1E1B4B] border border-[#6366F1]/30 rounded-3xl overflow-hidden shadow-xl p-6 md:p-8 space-y-6">
+          {/* 2. برنامه امروز (Today's Schedule) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 md:p-7 shadow-xl space-y-5">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-[#6366F1]" />
-                <h3 className="font-bold text-lg text-white">دوره فعال شما</h3>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+                  <Calendar className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-black text-white">برنامه امروز</h2>
+                  <p className="text-xs text-[#F3F4F6]/70">درس‌ها و تمرین‌های تعیین‌شده برای امروز</p>
+                </div>
               </div>
-              <button 
-                onClick={onOpenAssessment}
-                className="text-xs text-indigo-300 hover:text-white bg-[#6366F1]/10 hover:bg-[#6366F1]/30 px-3 py-1.5 rounded-xl border border-[#6366F1]/30 transition flex items-center gap-1.5"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#6366F1]" />
-                <span>تغییر مسیر با تعیین سطح هوشمند</span>
-              </button>
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden border border-[#6366F1]/40 group">
-              <img 
-                src={activeCourse.coverImage} 
-                alt={activeCourse.title} 
-                className="w-full h-56 object-cover group-hover:scale-105 transition duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B] via-[#1E1B4B]/60 to-transparent flex flex-col justify-end p-6">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#6366F1] text-white w-max mb-2">
-                  {activeCourse.category} • {activeCourse.level}
-                </span>
-                <h2 className="text-2xl font-black text-white">{activeCourse.title}</h2>
-                <p className="text-sm text-indigo-200 mt-1 line-clamp-1">{activeCourse.description}</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-indigo-300">پیشرفت دوره: {activeCourse.completedLessons} از {activeCourse.totalLessons} درس</span>
-                <span className="font-bold text-[#6366F1]">{Math.round((activeCourse.completedLessons / activeCourse.totalLessons) * 100)}٪</span>
-              </div>
-              <div className="w-full h-3 bg-indigo-950 rounded-full overflow-hidden border border-[#6366F1]/30">
-                <div 
-                  className="h-full bg-gradient-to-r from-[#6366F1] to-indigo-400 transition-all duration-500"
-                  style={{ width: `${(activeCourse.completedLessons / activeCourse.totalLessons) * 100}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-4 text-xs text-indigo-300">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-[#6366F1]" />
-                  {activeCourse.duration}
-                </span>
-                <span>مدرس: {activeCourse.instructor}</span>
-              </div>
-              <button 
-                onClick={() => onStartLesson?.(activeCourse.id)}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#6366F1] to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold shadow-lg shadow-[#6366F1]/40 transition flex items-center gap-2"
-              >
-                <Play className="w-4 h-4 fill-white" />
-                <span>ادامه یادگیری درس</span>
-              </button>
-            </div>
-          </div>
-
-          {/* AI Debug Assistant Quick Prompt */}
-          <div className="bg-gradient-to-br from-indigo-950 to-[#1E1B4B] border border-[#6366F1]/40 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg shadow-[#6366F1]/40">
-                <Terminal className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-bold text-lg text-white">دستیار رفع خطای فارسی هوش مصنوعی</h3>
-                <p className="text-xs text-indigo-300">خطای کدت رو اینجا بپرس تا در کمتر از ۵ ثانیه راهنمایی‌ات کنیم</p>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <textarea 
-                rows={3}
-                placeholder="مثلاً: خطای TypeError: Cannot read properties of undefined (reading 'map') در جاوااسکریپت دارم..."
-                className="w-full bg-indigo-950/80 border border-[#6366F1]/40 rounded-2xl p-4 text-sm text-white placeholder-indigo-400 focus:outline-none focus:border-[#6366F1] resize-none"
-              ></textarea>
-              <button 
-                onClick={() => onStartLesson?.(activeCourse.id)}
-                className="absolute left-3 bottom-4 px-4 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#6366F1]/40"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>تحلیل با AI</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Right Column: Dynamic Roadmap & Checklist */}
-        <div className="space-y-6">
-          
-          <div className="bg-[#1E1B4B] border border-[#6366F1]/30 rounded-3xl p-6 shadow-xl space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-[#6366F1]" />
-                <h3 className="font-bold text-lg text-white">نقشه راه پویا (Roadmap)</h3>
-              </div>
-              <span className="text-xs bg-[#6366F1]/20 text-indigo-300 px-2.5 py-1 rounded-full border border-[#6366F1]/40">
-                {currentPersona.name}
+              <span className="px-3 py-1 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-xs font-bold text-[#F3F4F6]">
+                ۳ آیتم باقی‌مانده
               </span>
             </div>
 
-            <div className="space-y-4 relative before:absolute before:right-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#6366F1]/30">
-              
-              <div className="relative flex items-start gap-4 group">
-                <div className="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 z-10 shadow-md shadow-emerald-500/40">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-white">مبانی و سینتکس پایه</h4>
-                  <p className="text-xs text-indigo-300 mt-0.5">متغیرها، حلقه‌ها و توابع کلیدی</p>
-                  <span className="text-[10px] text-emerald-400 font-semibold mt-1 inline-block">تکمیل شده</span>
-                </div>
-              </div>
-
-              <div className="relative flex items-start gap-4 group">
-                <div className="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 z-10 shadow-md shadow-emerald-500/40">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-white">کار با توابع و آرایه‌ها</h4>
-                  <p className="text-xs text-indigo-300 mt-0.5">مدیریت داده‌ها و متدها</p>
-                  <span className="text-[10px] text-emerald-400 font-semibold mt-1 inline-block">تکمیل شده</span>
-                </div>
-              </div>
-
-              <div className="relative flex items-start gap-4 group">
-                <div className="w-7 h-7 rounded-full bg-[#6366F1] text-white flex items-center justify-center shrink-0 z-10 shadow-lg shadow-[#6366F1]/50 animate-bounce">
-                  <Play className="w-3.5 h-3.5 fill-white" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-white">برنامه‌نویسی ناهمگام (Async/Await)</h4>
-                  <p className="text-xs text-indigo-300 mt-0.5">درخواست‌های شبکه و مدیریت خطا</p>
-                  <span className="text-[10px] text-[#6366F1] font-bold mt-1 inline-block">در حال مطالعه</span>
-                </div>
-              </div>
-
-              <div className="relative flex items-start gap-4 group opacity-60">
-                <div className="w-7 h-7 rounded-full bg-indigo-950 border border-indigo-700 text-indigo-400 flex items-center justify-center shrink-0 z-10">
-                  4
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-white">ساخت پروژه نهایی و اتصال به API</h4>
-                  <p className="text-xs text-indigo-300 mt-0.5">پروژه کاربردی برای رزومه</p>
-                  <span className="text-[10px] text-indigo-400 mt-1 inline-block">قفل شده</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Today's Checklist */}
-          <div className="bg-[#1E1B4B] border border-[#6366F1]/30 rounded-3xl p-6 shadow-xl space-y-4">
-            <h3 className="font-bold text-base text-white">چک‌لیست درس‌های امروز</h3>
-            
-            <div className="space-y-2.5">
-              {[
-                { id: '1', title: 'مشاهده ویدیوی آموزشی بخش Async' },
-                { id: '2', title: 'حل چالش کدنویسی شماره ۱۲' },
-                { id: '3', title: 'تمرین رفع باگ با دستیار AI' }
-              ].map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => toggleChecklist(item.id)}
-                  className={`w-full text-right p-3 rounded-xl border transition flex items-center gap-3 ${
-                    completedItems[item.id] 
-                      ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200' 
-                      : 'bg-indigo-950/40 border-[#6366F1]/30 text-indigo-200 hover:border-[#6366F1]'
-                  }`}
-                >
-                  <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
-                    completedItems[item.id] ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-indigo-500'
-                  }`}>
-                    {completedItems[item.id] && <CheckCircle2 className="w-3.5 h-3.5" />}
+            <div className="space-y-3">
+              <div className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30 hover:border-[#6366F1] transition flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                    <CheckCircle2 className="w-5 h-5" />
                   </div>
-                  <span className={`text-xs font-medium ${completedItems[item.id] ? 'line-through opacity-75' : ''}`}>
-                    {item.title}
-                  </span>
+                  <div>
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#6366F1] transition">مبانی ناهمگام‌سازی در #C (Async/Await)</h4>
+                    <p className="text-xs text-[#F3F4F6]/60">۳۵ دقیقه • ویدیو آموزشی و کوئیز</p>
+                  </div>
+                </div>
+                <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">تکمیل شده</span>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/40 hover:border-[#6366F1] transition flex items-center justify-between gap-4 group shadow-md">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#6366F1]/20 text-[#6366F1] border border-[#6366F1]/40 flex items-center justify-center">
+                    <Play className="w-5 h-5 fill-current" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#6366F1] transition">ساخت وب‌سرویس RESTful با ASP.NET Core</h4>
+                    <p className="text-xs text-[#F3F4F6]/70">۴۵ دقیقه • پروژه عملی</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => onOpenCourse?.(activeCourse.id)}
+                  className="px-4 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white font-bold text-xs shadow-lg transition flex items-center gap-1.5"
+                >
+                  <span>شروع درس</span>
+                  <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                 </button>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30 hover:border-[#6366F1] transition flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center">
+                    <Terminal className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#6366F1] transition">تمرین کدنویسی: مدیریت خطاها در LINQ</h4>
+                    <p className="text-xs text-[#F3F4F6]/60">۲۰ دقیقه • تمرین تعاملی</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => onOpenCourse?.(activeCourse.id)}
+                  className="px-4 py-2 rounded-xl bg-[#F3F4F6]/10 hover:bg-[#F3F4F6]/20 text-white font-bold text-xs transition"
+                >
+                  تمرین
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. ادامه یادگیری (Continue Learning) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 md:p-7 shadow-xl space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-black text-white">ادامه یادگیری</h2>
+                  <p className="text-xs text-[#F3F4F6]/70">آخرین دوره فعال شما در kodevra.ai</p>
+                </div>
+              </div>
+              <button 
+                onClick={() => onOpenCourse?.(activeCourse.id)}
+                className="text-xs font-bold text-[#F3F4F6] hover:underline flex items-center gap-1"
+              >
+                <span>مشاهده همه دوره‌ها</span>
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-center bg-[#1E1B4B]/80 border border-[#6366F1]/40 rounded-2xl p-5 shadow-lg">
+              <div className="relative rounded-2xl overflow-hidden aspect-video md:aspect-auto md:h-36">
+                <img 
+                  src={activeCourse.coverImage} 
+                  alt={activeCourse.title} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
+                  <span className="text-[11px] font-bold text-white bg-[#6366F1]/80 px-2.5 py-1 rounded-lg backdrop-blur-md">
+                    {activeCourse.instructor}
+                  </span>
+                </div>
+              </div>
+
+              <div className="md:col-span-2 space-y-3">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold text-[#6366F1] bg-[#6366F1]/20 px-2.5 py-0.5 rounded-md">
+                    {activeCourse.level}
+                  </span>
+                  <h3 className="text-base font-black text-white">{activeCourse.title}</h3>
+                  <p className="text-xs text-[#F3F4F6]/70 line-clamp-2">{activeCourse.description}</p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="flex justify-between text-xs text-[#F3F4F6]/80 font-medium">
+                    <span>پیشرفت دوره: {Math.round((activeCourse.completedLessons / activeCourse.totalLessons) * 100)}٪</span>
+                    <span>{activeCourse.completedLessons} از {activeCourse.totalLessons} درس</span>
+                  </div>
+                  <div className="w-full h-2.5 bg-indigo-950 rounded-full overflow-hidden border border-[#6366F1]/30">
+                    <div 
+                      className="h-full bg-[#6366F1] rounded-full transition-all duration-500"
+                      style={{ width: `${(activeCourse.completedLessons / activeCourse.totalLessons) * 100}%` }}
+                    ></div>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between">
+                  <span className="text-xs text-[#F3F4F6]/60 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>زمان کل: {activeCourse.duration}</span>
+                  </span>
+                  <button
+                    onClick={() => onOpenCourse?.(activeCourse.id)}
+                    className="px-5 py-2.5 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white font-bold text-xs shadow-lg transition flex items-center gap-2"
+                  >
+                    <span>ادامه یادگیری</span>
+                    <ArrowRight className="w-4 h-4 rotate-180" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 5. مهارت‌ها (Skills) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 md:p-7 shadow-xl space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-black text-white">مهارت‌های کسب‌شده</h2>
+                  <p className="text-xs text-[#F3F4F6]/70">تخصص‌ها و گواهی‌نامه‌های ثبت شده در پروفایل شما</p>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-[#F3F4F6]">۶ مهارت تایید شده</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {[
+                { name: 'زبان برنامه‌نویسی #C', level: 'پیشرفته (۹۲٪)', icon: '💻' },
+                { name: 'ASP.NET Core API', level: 'متوسط (۸۵٪)', icon: '⚙️' },
+                { name: 'پایگاه داده SQL Server', level: 'پیشرفته (۹۰٪)', icon: '🗄️' },
+                { name: 'معماری میکروسرویس', level: 'متوسط (۷۸٪)', icon: '🧩' },
+                { name: 'کنترل نسخه Git & GitHub', level: 'پیشرفته (۹۵٪)', icon: '🌿' },
+                { name: 'هوش مصنوعی و Prompting', level: 'متوسط (۸۸٪)', icon: '🤖' },
+              ].map((skill, idx) => (
+                <div key={idx} className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30 hover:border-[#6366F1] transition space-y-3 shadow-md">
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl">{skill.icon}</span>
+                    <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-md">تایید شده</span>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-black text-white">{skill.name}</h4>
+                    <p className="text-xs text-[#F3F4F6]/70 mt-0.5">{skill.level}</p>
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
+          </section>
+
+        </div>
+
+        {/* Sidebar Column (1 col) */}
+        <div className="space-y-8">
+          
+          {/* 4. پیشرفت (Progress) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 shadow-xl space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-black text-white">پیشرفت کلی</h2>
+                <p className="text-xs text-[#F3F4F6]/70">درصد تسلط و ساعات مطالعه</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center justify-center py-4 bg-[#1E1B4B]/60 border border-[#6366F1]/30 rounded-2xl p-6 space-y-3">
+              <div className="relative w-28 h-28 flex items-center justify-center rounded-full bg-[#6366F1]/20 border-4 border-[#6366F1] shadow-xl">
+                <span className="text-3xl font-black text-white">{user.progressPercent || 68}٪</span>
+              </div>
+              <span className="text-xs font-bold text-[#F3F4F6]">سطح تسلط کل در دوره جاری</span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30">
+                <span className="text-xs text-[#F3F4F6]/80 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#6366F1]" />
+                  <span>ساعات مطالعه این هفته</span>
+                </span>
+                <span className="text-sm font-black text-white">۱۸.۵ ساعت</span>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30">
+                <span className="text-xs text-[#F3F4F6]/80 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>تمرین‌های حل‌شده</span>
+                </span>
+                <span className="text-sm font-black text-white">۴۲ از ۵۰</span>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30">
+                <span className="text-xs text-[#F3F4F6]/80 flex items-center gap-2">
+                  <Star className="w-4 h-4 text-amber-400" />
+                  <span>امتیاز کل (XP)</span>
+                </span>
+                <span className="text-sm font-black text-white">۲,۴۵۰ XP</span>
+              </div>
+            </div>
+          </section>
+
+          {/* 6. دستیار AI (AI Assistant Quick Box) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 shadow-xl space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white shadow-lg animate-pulse">
+                  <Bot className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-black text-white">دستیار هوشمند AI</h2>
+                  <p className="text-xs text-[#F3F4F6]/70">معلم خصوصی اختصاصی شما</p>
+                </div>
+              </div>
+              <button 
+                onClick={onOpenAiChat}
+                className="text-xs font-bold text-[#F3F4F6] hover:underline"
+              >
+                چت کامل
+              </button>
+            </div>
+
+            <p className="text-xs text-[#F3F4F6]/80 leading-relaxed">
+              سوالی درباره کدهای #C یا معماری نرم‌افزار دارید؟ همین‌جا از معلم هوشمند بپرسید یا وارد چت اختصاصی شوید.
+            </p>
+
+            <form onSubmit={handleAskAi} className="space-y-3">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder="مثلاً: تفاوت Task و Thread در C# چیست؟"
+                  className="w-full bg-[#1E1B4B] border border-[#6366F1]/50 rounded-2xl px-4 py-3 text-xs text-white placeholder-indigo-300 focus:outline-none focus:border-[#6366F1] shadow-inner"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={onOpenAiChat}
+                  className="px-3 py-2 rounded-xl bg-[#6366F1]/20 hover:bg-[#6366F1]/30 text-white font-bold text-xs transition flex items-center gap-1.5"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>پنل کامل چت AI</span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={isAiLoading || !aiPrompt.trim()}
+                  className="px-4 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 disabled:opacity-50 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5"
+                >
+                  {isAiLoading ? (
+                    <span>در حال تفکر...</span>
+                  ) : (
+                    <>
+                      <span>پرسش از هوش مصنوعی</span>
+                      <Sparkles className="w-3.5 h-3.5" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+
+            {aiResponse && (
+              <div className="p-3.5 rounded-2xl bg-[#1E1B4B] border border-[#6366F1] text-xs text-indigo-100 leading-relaxed space-y-1 animate-fade-in">
+                <div className="font-bold text-[#6366F1] flex items-center gap-1.5">
+                  <Bot className="w-3.5 h-3.5" />
+                  <span>پاسخ معلم هوشمند:</span>
+                </div>
+                <p>{aiResponse}</p>
+              </div>
+            )}
+          </section>
+
+          {/* 7. پیشنهاد هوشمند (Smart Recommendation) */}
+          <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 shadow-xl space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-lg">
+                <Zap className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-black text-white">پیشنهاد هوشمند</h2>
+                <p className="text-xs text-[#F3F4F6]/70">قدم بعدی متناسب با وضعیت شما</p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-amber-500/40 space-y-3">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold">
+                <Sparkles className="w-3 h-3" />
+                <span>توصیه اختصاصی AI</span>
+              </div>
+              <h4 className="text-sm font-black text-white">مرور و ساخت پروژه وب‌سرویس پزشکی</h4>
+              <p className="text-xs text-[#F3F4F6]/70 leading-relaxed">
+                بر اساس سرعت یادگیری شما در مباحث C# و دات‌نت، وقت آن است که یک پروژه واقعی API طراحی کنید.
+              </p>
+              <button
+                onClick={() => onOpenCourse?.(activeCourse.id)}
+                className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2"
+              >
+                <span>شروع پروژه پیشنهادی</span>
+                <ArrowRight className="w-3.5 h-3.5 rotate-180" />
+              </button>
+            </div>
+          </section>
 
         </div>
 

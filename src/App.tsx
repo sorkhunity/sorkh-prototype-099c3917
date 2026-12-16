@@ -128,9 +128,18 @@ export default function App() {
 
         {activeTab === 'dashboard' && (
           <Dashboard
+            user={customUser || DEFAULT_USER}
             currentPersona={currentPersona}
-            courses={COURSES}
-            onStartLesson={handleStartLesson}
+            courses={COURSES || []}
+            onOpenCourse={handleStartLesson}
+            onOpenAiChat={() => {
+              const aiChatSection = document.getElementById('ai-chat-section');
+              if (aiChatSection) {
+                aiChatSection.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                changeTab('dashboard');
+              }
+            }}
             onOpenAssessment={() => setIsAssessmentOpen(true)}
           />
         )}
