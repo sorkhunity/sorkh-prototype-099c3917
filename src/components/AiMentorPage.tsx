@@ -511,3 +511,5 @@ Console.WriteLine(sum);`);
     </div>
   );
 }
+
+export { AiMentorPage };
