@@ -8,14 +8,14 @@ import { Course, UserProfile } from '../types';
 
 interface DashboardProps {
   user: UserProfile;
-  currentPersona: Persona;
   courses: Course[];
   onOpenCourse: (courseId: string) => void;
   onOpenAiChat: () => void;
   onOpenAssessment: () => void;
+  onOpenPlayground?: () => void;
 }
 
-export const Dashboard: React.FC<DashboardProps> = ({ user = {}, currentPersona = {}, courses = [], onOpenCourse, onOpenAiChat, onOpenAssessment }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ user = {}, courses = [], onOpenCourse, onOpenAiChat, onOpenAssessment }) => {
   const [selectedTab, setSelectedTab] = useState<'all' | 'today'>('today');
   const [aiPrompt, setAiPrompt] = useState('');
   const [aiResponse, setAiResponse] = useState<string | null>(null);
@@ -57,13 +57,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ user = {}, currentPersona 
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6366F1]/20 border border-[#6366F1]/40 text-xs font-bold text-[#F3F4F6]">
               <Sparkles className="w-3.5 h-3.5 text-[#F3F4F6]" />
-              <span>خوش آمدید، {currentPersona.name || user.name} عزیز</span>
+              <span>خوش آمدید، {user.name} عزیز</span>
             </div>
             <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-              سلام {currentPersona.name || user.name.split(' ')[0]}، آماده‌ای ادامه بدیم؟
+              سلام {user.name.split(' ')[0]}، آماده‌ای ادامه بدیم؟
             </h1>
             <p className="text-sm text-[#F3F4F6]/80 max-w-xl leading-relaxed">
-              مسیر یادگیری شما روی «{currentPersona.roleTitle || user.roleTitle}» تنظیم شده است. امروز ۵ روز متوالی مطالعه داشتید!
+              مسیر یادگیری شما روی «{user.roleTitle || 'برنامه‌نویسی پیشرفته'}» تنظیم شده است. امروز ۵ روز متوالی مطالعه داشتید!
             </p>
           </div>
 

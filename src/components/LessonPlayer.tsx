@@ -6,11 +6,10 @@ import { ai, db } from '../lib/db';
 interface LessonPlayerProps {
   course: Course;
   lessons: Lesson[];
-  currentPersona: Persona;
   onBack: () => void;
 }
 
-export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, lessons = [], currentPersona = {}, onBack }) => {
+export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, lessons = [], onBack }) => {
   const [activeLessonId, setActiveLessonId] = useState<string>(lessons[0]?.id || '');
   const [activeTab, setActiveTab] = useState<'content' | 'aiCoach' | 'codeReview'>('content');
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>(
