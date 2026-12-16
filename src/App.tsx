@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { COURSES, LESSONS } from './data/mockData';
-import { PERSONAS } from './types';
-import type { Persona, PersonaId } from './types';
+import { DEFAULT_USER } from './types';
+import type { UserProfile } from './types';
 import { Navbar, Footer } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { Dashboard } from './components/Dashboard';
@@ -13,7 +13,6 @@ import { AuthModal } from './components/AuthModal';
 import { AssessmentModal } from './components/AssessmentModal';
 
 export default function App() {
-  const [currentPersonaId, setCurrentPersonaId] = useState<PersonaId>('ali');
   const [activeTab, setActiveTab] = useState<string>(() => {
     const hash = window.location.hash.replace('#', '');
     return ['landing', 'dashboard', 'catalog', 'lesson', 'pricing', 'admin'].includes(hash) ? hash : 'landing';
@@ -22,18 +21,28 @@ export default function App() {
   const [selectedCourseId, setSelectedCourseId] = useState<string>('course-1');
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
-  const [customUser, setCustomUser] = useState<Persona | null>(() => {
+  const [customUser, setCustomUser] = useState<UserProfile | null>(() => {
     try {
       const saved = localStorage.getItem('kodevra_custom_user');
-      return saved ? JSON.parse(saved) : null;
+      return saved ? JSON.parse(saved) : DEFAULT_USER;
     } catch {
-      return null;
+      return DEFAULT_USER;
     }
   });
 
-  const basePersona = PERSONAS.find(p => p.id === currentPersonaId) || PERSONAS[0];
-  const currentPersona = customUser || basePersona;
-  const activeCourse = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
+  const currentPersona = customUser || DEFAULT_USER;
+  const activeCourse = (COURSES && COURSES.find(c => c.id === selectedCourseId)) || COURSES?.[0] || {
+    id: 'course-1',
+    title: 'برنامه‌نویسی پیشرفته C#',
+    category: 'csharp',
+    level: 'intermediate',
+    description: 'مسیر جامع تسلط بر زبان قدرتمند سی‌شارپ',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
+    totalLessons: 24,
+    completedLessons: 10,
+    duration: '۴۲ ساعت',
+    instructor: 'مهندس رضایی'
+  };
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -58,26 +67,15 @@ export default function App() {
     }
   }, [customUser]);
 
-  const handlePersonaSwitch = (id: PersonaId) => {
-    setCustomUser(null);
-    localStorage.removeItem('kodevra_custom_user');
-    setCurrentPersonaId(id);
-    const target = PERSONAS.find(p => p.id === id);
-    if (target) {
-      setSelectedCourseId(target.activeCourseId);
-    }
-  };
-
   const handleStartLesson = (courseId: string) => {
     setSelectedCourseId(courseId);
     changeTab('lesson');
   };
 
   const handleSelectPlan = (planName: string) => {
-    // Replaced alert with state toast/confirmation modal or inline notification
     const pricingMsg = document.createElement('div');
     pricingMsg.className = 'fixed bottom-6 right-6 z-50 bg-[#6366F1] text-white px-6 py-3 rounded-xl shadow-2xl border border-white/20 flex items-center gap-3 animate-bounce';
-    pricingMsg.innerHTML = `<span class=\"font-bold\">اشتراک ${planName} انتخاب شد!</span> به درگاه پرداخت هدایت می‌شوید.`;
+    pricingMsg.innerHTML = `<span class="font-bold">اشتراک ${planName} انتخاب شد!</span> به درگاه پرداخت هدایت می‌شوید.`;
     document.body.appendChild(pricingMsg);
     setTimeout(() => pricingMsg.remove(), 4000);
     changeTab('dashboard');
@@ -87,7 +85,7 @@ export default function App() {
     setAuthModalOpen(true);
   };
 
-  const handleAuthSuccess = (newUser: Persona) => {
+  const handleAuthSuccess = (newUser: UserProfile) => {
     setCustomUser(newUser);
     localStorage.setItem('kodevra_custom_user', JSON.stringify(newUser));
     setIsLoggedIn(true);
@@ -97,7 +95,7 @@ export default function App() {
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    setCustomUser(null);
+    setCustomUser(DEFAULT_USER);
     localStorage.removeItem('kodevra_custom_user');
     changeTab('landing');
   };
@@ -107,7 +105,7 @@ export default function App() {
       {/* Top Navbar */}
       <Navbar
         currentPersona={currentPersona}
-        onSwitchPersona={handlePersonaSwitch}
+        onSwitchPersona={() => {}}
         activeTab={activeTab}
         onTabChange={(tab) => {
           changeTab(tab);

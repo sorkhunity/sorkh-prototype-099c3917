@@ -1,14 +1,14 @@
 import React from 'react';
 import { Sparkles, ArrowRight, Terminal, Cpu, Award, CheckCircle2, Layers, BookOpen, TrendingUp } from 'lucide-react';
-import { Persona } from '../types';
+import { UserProfile } from '../types';
 
 interface LandingPageProps {
-  currentPersona: Persona;
+  currentUser?: UserProfile;
   onStartAssessment: () => void;
   onExploreCourses: () => void;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ currentPersona, onStartAssessment, onExploreCourses }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment, onExploreCourses }) => {
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Section */}

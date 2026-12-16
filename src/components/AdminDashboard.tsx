@@ -52,18 +52,26 @@ export function AdminDashboard({ onBack }: AdminDashboardProps) {
     }
   };
 
-  const handleAdminLogin = (e: React.FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const handleAdminLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const email = fd.get('email')?.toString().trim().toLowerCase();
-    const password = fd.get('password')?.toString();
+    if (submitting) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const fd = new FormData(e.currentTarget);
+      const email = fd.get('email')?.toString().trim().toLowerCase();
+      const password = fd.get('password')?.toString();
 
-    if (email === 'admin@kodevra.ai' && password === 'kodevra2025') {
-      localStorage.setItem('kodevra_is_admin', 'true');
-      setIsAdmin(true);
-      checkAdminAndLoad();
-    } else {
-      setError('اطلاعات ورود ادمین نادرست است. (ایمیل: admin@kodevra.ai / رمز: kodevra2025)');
+      if (email === 'admin@kodevra.ai' && password === 'kodevra2025') {
+        localStorage.setItem('kodevra_is_admin', 'true');
+        setIsAdmin(true);
+        await checkAdminAndLoad();
+      } else {
+        setError('اطلاعات ورود ادمین نادرست است. (ایمیل: admin@kodevra.ai / رمز: kodevra2025)');
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
