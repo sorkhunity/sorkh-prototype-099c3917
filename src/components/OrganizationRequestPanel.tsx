@@ -61,7 +61,6 @@ export function OrganizationRequestNotifications() {
         const next = await db().list("organization_requests");
         if (cancelled || !Array.isArray(next)) return;
         setRows(next); setLoaded(true); setError("");
-        if (next.some((row) => row.revision !== row.requester_seen_revision && !dismissed.current.has(row.id + row.revision))) setOpen(true);
       } catch { if (!cancelled) setError("دریافت درخواست‌ها انجام نشد؛ لینک منتشرشده را باز کنید یا دوباره تلاش کنید."); }
       finally { if (!cancelled) setLoading(false); }
     };
