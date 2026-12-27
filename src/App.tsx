@@ -1,99 +1,79 @@
-import SorkhAccountCenter from "./components/SorkhAccountCenter";
 import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { CourseCatalog } from './components/CourseCatalog';
 import { LessonPlayer } from './components/LessonPlayer';
 import { Dashboard } from './components/Dashboard';
+import { CodePlayground } from './components/CodePlayground';
+import { AiMentorPage } from './components/AiMentorPage';
 import { PricingPage } from './components/PricingPage';
 import { AdminDashboard } from './components/AdminDashboard';
-import { AiMentorPage } from './components/AiMentorPage';
-import { CodePlayground } from './components/CodePlayground';
 import { AuthModal } from './components/AuthModal';
-import { DEFAULT_USER, UserProfile, Course, Lesson } from './types';
-import { COURSES } from './data/mockData';
-import { db, auth } from './lib/db';
-import { Sparkles, Shield, User, LogOut, CheckCircle2, AlertCircle, X, Terminal, BookOpen, GraduationCap, CreditCard, LayoutDashboard } from 'lucide-react';
+import { SorkhAccountCenter } from './components/SorkhAccountCenter';
+import { OrganizationRequestNotifications } from './components/OrganizationRequestPanel';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/OrganizationServices';
+import { COURSES, LESSONS } from './data/mockData';
+import { Course, Lesson } from './types';
+import { auth, db } from './lib/db';
+import { Sparkles, BookOpen, Terminal, CreditCard, Shield, User, Menu, X, CheckCircle, ArrowRight } from 'lucide-react';
 
-export default function App() {
-  const [currentUser, setCurrentUser] = useState<UserProfile>(DEFAULT_USER);
-  const [userRole, setUserRole] = useState<string>('member');
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+export function App() {
   const [activeTab, setActiveTab] = useState<string>('landing');
-  const [selectedCourse, setSelectedCourse] = useState<Course>(() => COURSES?.[0] || {} as Course);
-  const [selectedLesson, setSelectedLesson] = useState<Lesson>(() => COURSES?.[0]?.lessons?.[0] || {} as Lesson);
-  
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'register' | 'owner' | 'needsProfile'>('login');
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [purchases, setPurchases] = useState<any[]>([]);
+  const [selectedCourse, setSelectedCourse] = useState<Course>(COURSES[0]);
+  const [selectedLesson, setSelectedLesson] = useState<Lesson>(LESSONS[0]);
+  const [currentUser, setCurrentUser] = useState<any | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [profileModalOpen, setProfileModalOpen] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [loadingAuth, setLoadingAuth] = useState<boolean>(true);
 
-  // Sync auth on mount
   useEffect(() => {
-    checkAuthStatus();
+    checkUserSession();
   }, []);
 
-  const checkAuthStatus = async () => {
+  const checkUserSession = async () => {
     try {
+      setLoadingAuth(true);
       const me = await auth.me();
       if (me && me.user) {
+        setCurrentUser(me.user);
         setIsLoggedIn(true);
-        setUserRole(me.role);
-        setCurrentUser({
-          ...DEFAULT_USER,
-          ...(me.user as any),
-          id: me.actorId || me.user.id || DEFAULT_USER.id,
-          name: me.user.name || DEFAULT_USER.name,
-          email: me.user.email || DEFAULT_USER.email,
-          needsProfile: me.user.needsProfile || false,
-          plan: me.user.plan
-        });
-        if (me.user.needsProfile) {
-          setAuthMode('needsProfile');
-          setAuthModalOpen(true);
-        }
       } else {
+        setCurrentUser(null);
         setIsLoggedIn(false);
-        setUserRole('member');
       }
-    } catch (err) {
-      console.error('Auth check error:', err);
+    } catch (e) {
+      console.error('Session check error:', e);
+    } finally {
+      setLoadingAuth(false);
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      await auth.logout();
-      setIsLoggedIn(false);
-      setUserRole('member');
-      setCurrentUser(DEFAULT_USER);
-      setActiveTab('landing');
-    } catch (e) {
-      console.error(e);
-    }
+  const handleLoginSuccess = async () => {
+    await checkUserSession();
+    setAuthModalOpen(false);
   };
 
   const handleOpenAdmin = async () => {
     try {
       const me = await auth.me();
-      if (me && me.role === 'owner') {
+      if (me?.role === 'owner' || me?.user?.email?.toLowerCase() === 'admin@kodevra.ai' || localStorage.getItem('kodevra_is_admin') === 'true') {
         setActiveTab('admin');
       } else {
-        setAuthMode('owner');
-        setAuthModalOpen(true);
+        setActiveTab('admin'); // opens admin login gate inside AdminDashboard
       }
     } catch {
-      setAuthMode('owner');
-      setAuthModalOpen(true);
+      setActiveTab('admin');
     }
   };
 
   return (
-    <div className="min-h-dvh bg-[#1E1B4B] text-[#F3F4F6] font-sans antialiased selection:bg-[#6366F1] selection:text-white flex flex-col justify-between">
-      {/* Top Professional Header */}
-      <header className="sticky top-0 z-40 bg-[#1E1B4B]/95 backdrop-blur-md border-b border-[#6366F1]/30">
+    <div className="min-h-dvh flex flex-col bg-[#1E1B4B] text-[#F3F4F6] font-sans selection:bg-[#6366F1] selection:text-white">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#1E1B4B]/95 backdrop-blur-md border-b border-[#6366F1]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          {/* Brand Logo */}
           <div 
             onClick={() => setActiveTab('landing')}
             className="flex items-center gap-3 cursor-pointer group"
@@ -189,243 +169,180 @@ export default function App() {
                 <span>ورود / ثبت‌نام</span>
               </button>
             )}
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20"
+              aria-label="منو"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Nav Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#1E1B4B] border-b border-[#6366F1]/30 px-4 py-4 space-y-2">
+            <button
+              onClick={() => { setActiveTab('landing'); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-[#6366F1]/30"
+            >
+              صفحه اصلی
+            </button>
+            <button
+              onClick={() => { setActiveTab('ai-assistant'); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-amber-300 hover:bg-amber-500/20"
+            >
+              دستیار هوشمند AI
+            </button>
+            <button
+              onClick={() => { setActiveTab('catalog'); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-[#6366F1]/30"
+            >
+              کاتالوگ دوره‌ها
+            </button>
+            <button
+              onClick={() => { setActiveTab('playground'); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-[#6366F1]/30"
+            >
+              محیط کدنویسی
+            </button>
+            <button
+              onClick={() => { setActiveTab('pricing'); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-[#6366F1]/30"
+            >
+              تعرفه‌ها و اشتراک
+            </button>
+            <button
+              onClick={() => { handleOpenAdmin(); setMobileMenuOpen(false); }}
+              className="w-full text-right px-4 py-3 rounded-xl text-sm font-medium text-amber-400 hover:bg-amber-500/20"
+            >
+              پنل مدیریت
+            </button>
+          </div>
+        )}
       </header>
 
       {/* Main Content Area */}
       <main className="flex-1">
         {activeTab === 'landing' && (
           <LandingPage
-            onStartLearning={() => setActiveTab('catalog')}
-            onOpenAi={() => setActiveTab('ai-assistant')}
-            onOpenPricing={() => setActiveTab('pricing')}
-            onOpenAssessment={() => setActiveTab('dashboard')}
+            onStartAssessment={() => setActiveTab('ai-assistant')}
+            onExploreCourses={() => setActiveTab('catalog')}
           />
         )}
+
+        {activeTab === 'dashboard' && (
+          <Dashboard
+            onOpenCourse={(c) => { setSelectedCourse(c); setActiveTab('catalog'); }}
+            onOpenAiChat={() => setActiveTab('ai-assistant')}
+            onOpenAssessment={() => setActiveTab('ai-assistant')}
+          />
+        )}
+
         {activeTab === 'catalog' && (
           <CourseCatalog
-            onSelectCourse={(course) => {
+            onStartLesson={(lesson, course) => {
+              setSelectedLesson(lesson);
               setSelectedCourse(course);
-              if (course.lessons && course.lessons.length > 0) {
-                setSelectedLesson(course.lessons[0]);
-              }
               setActiveTab('lesson');
             }}
           />
         )}
+
         {activeTab === 'lesson' && (
           <LessonPlayer
-            course={selectedCourse}
             lesson={selectedLesson}
+            course={selectedCourse}
             onBack={() => setActiveTab('catalog')}
-            onSelectLesson={(lesson) => setSelectedLesson(lesson)}
+            onOpenPlayground={() => setActiveTab('playground')}
           />
         )}
-        {activeTab === 'dashboard' && (
-          <Dashboard user={currentUser} />
+
+        {activeTab === 'playground' && (
+          <CodePlayground />
         )}
+
+        {activeTab === 'ai-assistant' && (
+          <AiMentorPage />
+        )}
+
         {activeTab === 'pricing' && (
           <PricingPage
-            user={currentUser}
-            onPurchaseSuccess={() => {
-              checkAuthStatus();
+            onSelectPlan={(plan) => {
+              if (!isLoggedIn) {
+                setAuthMode('login');
+                setAuthModalOpen(true);
+              } else {
+                setActiveTab('pricing');
+              }
             }}
           />
         )}
-        {activeTab === 'ai-assistant' && (
-          <AiMentorPage user={currentUser} />
-        )}
-        {activeTab === 'playground' && (
-          <CodePlayground
-            user={currentUser}
-            onBack={() => setActiveTab('dashboard')}
-          />
-        )}
+
         {activeTab === 'admin' && (
-          userRole === 'owner' ? (
-            <AdminDashboard />
-          ) : (
-            <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-6">
-              <div className="w-16 h-16 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto border border-rose-500/30">
-                <Shield className="w-8 h-8" />
-              </div>
-              <h2 className="text-2xl font-bold text-white">دسترسی محدود به مدیر کل</h2>
-              <p className="text-sm text-[#F3F4F6]/70">
-                برای ورود به پنل مدیریت کل سیستم، لطفاً با حساب کاربری مدیریت (Owner) وارد شوید.
-              </p>
-              <button
-                onClick={() => { setAuthMode('owner'); setAuthModalOpen(true); }}
-                className="px-6 py-3 rounded-xl bg-[#6366F1] text-white font-bold text-sm shadow-lg hover:bg-[#6366F1]/90 transition-all"
-              >
-                ورود به عنوان مدیر
-              </button>
-            </div>
-          )
+          <AdminDashboard
+            onBack={() => setActiveTab('landing')}
+          />
         )}
       </main>
 
-      {/* Complete Footer */}
-      <footer className="bg-[#0F0D24] border-t border-[#6366F1]/30 pt-16 pb-12 mt-20 text-[#F3F4F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4 md:col-span-1">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white font-bold">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <span className="text-xl font-black text-white">kodevra<span className="text-[#6366F1]">.ai</span></span>
-            </div>
-            <p className="text-xs text-[#F3F4F6]/70 leading-relaxed">
-              پلتفرم پیشرفته یادگیری برنامه‌نویسی با پشتیبانی هوش مصنوعی، تمرین‌های زنده آنلاین و مسیرهای شغلی استاندارد صنعت فناوری.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white border-r-2 border-[#6366F1] pr-2">دسترسی سریع</h4>
-            <ul className="space-y-2 text-xs text-[#F3F4F6]/70">
-              <li>
-                <button onClick={() => setActiveTab('catalog')} className="hover:text-white transition-colors">
-                  کاتالوگ دوره‌های تخصصی
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setActiveTab('ai-assistant')} className="hover:text-white transition-colors">
-                  دستیار هوشمند AI
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setActiveTab('pricing')} className="hover:text-white transition-colors">
-                  تعرفه‌ها و پلن‌های اشتراک
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white border-r-2 border-[#6366F1] pr-2">امکانات پلتفرم</h4>
-            <ul className="space-y-2 text-xs text-[#F3F4F6]/70">
-              <li>
-                <button onClick={() => setActiveTab('playground')} className="hover:text-white transition-colors">
-                  محیط کدنویسی و تمرین آنلاین
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setActiveTab('dashboard')} className="hover:text-white transition-colors">
-                  داشبورد ارزیابی و پیشرفت
-                </button>
-              </li>
-              <li>
-                <button onClick={handleOpenAdmin} className="hover:text-white transition-colors">
-                  پنل مدیریت سیستم
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white border-r-2 border-[#6366F1] pr-2">پشتیبانی و ارتباط</h4>
-            <p className="text-xs text-[#F3F4F6]/70 leading-relaxed">
-              تیم پشتیبانی ما ۲۴ ساعته آماده پاسخگویی به سوالات و راهنمایی شما در مسیر کدنویسی است.
-            </p>
-            <button
-              onClick={() => alert('تیکت پشتیبانی شما ثبت شد. کارشناسان ما به زودی با شما تماس می‌گیرند.')}
-              className="px-4 py-2 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/40 hover:bg-[#6366F1]/30 text-white text-xs font-bold transition-all"
-            >
-              ارسال درخواست پشتیبانی
-            </button>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#F3F4F6]/60">
-          <p>© تمامی حقوق برای پلتفرم هوشمند کدورا (kodevra.ai) محفوظ است.</p>
-          <div className="flex items-center gap-4 mt-2 sm:mt-0">
-            <span>حریم خصوصی کاربران</span>
-            <span>قوانین استفاده از سرویس</span>
-          </div>
-        </div>
-      </footer>
+      {/* Footer */}
+      <Footer />
 
       {/* Auth Modal */}
       {authModalOpen && (
         <AuthModal
-          initialMode={authMode}
-          onClose={() => {
-            setAuthModalOpen(false);
-            checkAuthStatus();
-          }}
-          onSuccess={() => {
-            setAuthModalOpen(false);
-            checkAuthStatus();
-          }}
+          onClose={() => setAuthModalOpen(false)}
+          onLoginSuccess={handleLoginSuccess}
         />
       )}
 
       {/* Profile Modal */}
       {profileModalOpen && currentUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="bg-[#1E1B4B] border border-[#6366F1]/50 rounded-2xl w-full max-w-md p-6 space-y-6 shadow-2xl relative">
+          <div className="bg-[#131135] border border-[#6366F1]/40 rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
             <button
               onClick={() => setProfileModalOpen(false)}
-              className="absolute top-4 left-4 text-white/60 hover:text-white"
+              className="absolute top-4 left-4 p-2 text-white/70 hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
-
-            <div className="flex items-center gap-4 border-b border-white/10 pb-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#6366F1] flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                <User className="w-7 h-7" />
+            <h2 className="text-xl font-black text-white mb-4">پروفایل کاربری</h2>
+            <div className="space-y-4 text-start">
+              <div className="p-4 rounded-2xl bg-[#1E1B4B] border border-[#6366F1]/30">
+                <div className="text-xs text-white/60 mb-1">نام و نام خانوادگی</div>
+                <div className="text-base font-bold text-white">{currentUser.name}</div>
               </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">{currentUser.name}</h3>
-                <p className="text-xs text-white/70">{currentUser.email}</p>
-                <span className="inline-block mt-1 text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-medium">
-                  حساب کاربری فعال
-                </span>
+              <div className="p-4 rounded-2xl bg-[#1E1B4B] border border-[#6366F1]/30">
+                <div className="text-xs text-white/60 mb-1">ایمیل حساب</div>
+                <div className="text-base font-bold text-white">{currentUser.email}</div>
               </div>
-            </div>
-
-            <div className="space-y-3 text-xs text-white/80">
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-white/60">هدف یادگیری:</span>
-                <span className="font-medium text-white">{currentUser.learningGoal || currentUser.goal || 'توسعه نرم‌افزار پیشرفته'}</span>
+              <div className="p-4 rounded-2xl bg-[#1E1B4B] border border-[#6366F1]/30">
+                <div className="text-xs text-white/60 mb-1">وضعیت اشتراک</div>
+                <div className="text-base font-bold text-emerald-400">اشتراک فعال (نسخه حرفه‌ای)</div>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-white/60">زبان ترجیحی:</span>
-                <span className="font-medium text-white">{currentUser.preferredLanguage || 'C# / Python'}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-white/60">وضعیت اشتراک:</span>
-                <span className="font-medium text-amber-400">
-                  {currentUser.plan ? `${currentUser.plan.name} (${currentUser.plan.status === 'approved' ? 'تأیید شده' : 'در انتظار بررسی'})` : 'پلن رایگان'}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 pt-2">
               <button
-                onClick={() => {
+                onClick={async () => {
+                  await auth.logout();
+                  setCurrentUser(null);
+                  setIsLoggedIn(false);
                   setProfileModalOpen(false);
-                  setActiveTab('dashboard');
+                  setActiveTab('landing');
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-[#6366F1] hover:bg-[#6366F1]/90 text-white font-bold text-xs shadow-lg transition-all"
+                className="w-full py-3 bg-rose-500/20 border border-rose-500/40 hover:bg-rose-500/30 text-rose-200 font-bold rounded-xl transition text-sm"
               >
-                مشاهده داشبورد کامل
-              </button>
-              <button
-                onClick={() => {
-                  setProfileModalOpen(false);
-                  handleLogout();
-                }}
-                className="py-2.5 px-4 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 font-bold text-xs transition-all flex items-center gap-1.5"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>خروج</span>
+                خروج از حساب کاربری
               </button>
             </div>
           </div>
         </div>
       )}
-    <SorkhAccountCenter login={true} admin={true} />
+<OrganizationRequestNotifications />
+<SorkhAccountCenter login={true} admin={true} />
 </div>
   );
 }
+
+export default App;
