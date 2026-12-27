@@ -238,6 +238,63 @@ export const Dashboard: React.FC<DashboardProps> = ({ user = {}, courses = [], o
             </div>
           </section>
 
+          {/* برنامه‌ی تطبیقی (Adaptive Learning Schedule) */}
+          <section className="bg-[#6366F1]/15 border-2 border-[#6366F1]/50 rounded-3xl p-6 md:p-7 shadow-2xl space-y-5 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-32 h-32 bg-[#6366F1]/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#6366F1] to-indigo-500 flex items-center justify-center text-white shadow-xl">
+                  <Calendar className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-black text-white">برنامه‌ی تطبیقی</h2>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">هوشمند AI</span>
+                  </div>
+                  <p className="text-xs text-[#F3F4F6]/80 mt-0.5">اگر کاربر چند روز عقب افتاد، برنامه‌ی یادگیری با توجه به زمان جدیدش تنظیم بشه.</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 bg-[#1E1B4B] p-2 rounded-2xl border border-[#6366F1]/40">
+                <span className="text-xs text-[#F3F4F6]/70 px-2 font-medium">روزهای عقب‌افتادگی:</span>
+                <select 
+                  className="bg-indigo-950 text-white text-xs font-bold px-3 py-2 rounded-xl border border-[#6366F1]/50 focus:outline-none"
+                  defaultValue="3"
+                >
+                  <option value="1">۱ روز</option>
+                  <option value="3">۳ روز (وضعیت فعلی)</option>
+                  <option value="5">۵ روز</option>
+                  <option value="7">۷ روز کامل</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#1E1B4B]/90 p-5 rounded-2xl border border-[#6366F1]/40 shadow-inner">
+              <div className="space-y-1 p-3 rounded-xl bg-[#6366F1]/10 border border-[#6366F1]/30">
+                <span className="text-[11px] font-bold text-indigo-300">سرعت جدید پیشنهادی</span>
+                <p className="text-sm font-black text-white">+۲۰ دقیقه مطالعه روزانه (جبرانی)</p>
+              </div>
+              <div className="space-y-1 p-3 rounded-xl bg-[#6366F1]/10 border border-[#6366F1]/30">
+                <span className="text-[11px] font-bold text-indigo-300">سررسید تنظیم‌شده جدید</span>
+                <p className="text-sm font-black text-white">۳ روز تمدید مهلت پایانی دوره</p>
+              </div>
+              <div className="space-y-1 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                <span className="text-[11px] font-bold text-emerald-300">وضعیت همگام‌سازی</span>
+                <p className="text-sm font-black text-emerald-400">به‌روز و بهینه‌سازی شده</p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <p className="text-xs text-[#F3F4F6]/70">هوش مصنوعی کدورا تقویم شما را بازطراحی کرد تا بدون استرس به هدف برسید.</p>
+              <button 
+                onClick={() => alert('برنامه‌ی تطبیقی شما با موفقیت به‌روزرسانی شد و ساعات مطالعه جدید اعمال گشت.')}
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold text-xs shadow-lg shadow-[#6366F1]/40 transition flex items-center gap-2"
+              >
+                <span>اعمال بازتنظیم هوشمند</span>
+                <ArrowRight className="w-4 h-4 rotate-180" />
+              </button>
+            </div>
+          </section>
+
           {/* 5. مهارت‌ها (Skills) */}
           <section className="bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-3xl p-6 md:p-7 shadow-xl space-y-5">
             <div className="flex items-center justify-between">

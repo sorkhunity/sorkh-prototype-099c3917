@@ -48,6 +48,13 @@ export interface SkillNode {
   recommendedAction: string;
 }
 
+export interface AdaptivePlan {
+  missedDays: number;
+  newPace: string;
+  adjustedDeadline: string;
+  recommendation: string;
+}
+
 export type UserProfile = {
   id: string;
   name: string;
@@ -60,6 +67,7 @@ export type UserProfile = {
   streakDays?: number;
   learningGoal?: string;
   preferredLanguage?: string;
+  adaptivePlan?: AdaptivePlan;
   plan?: {
     id: string;
     name: string;
