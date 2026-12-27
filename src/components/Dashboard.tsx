@@ -246,11 +246,64 @@ export const Dashboard: React.FC<DashboardProps> = ({ user = {}, courses = [], o
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-black text-white">مهارت‌های کسب‌شده</h2>
-                  <p className="text-xs text-[#F3F4F6]/70">تخصص‌ها و گواهی‌نامه‌های ثبت شده در پروفایل شما</p>
+                  <h2 className="text-lg font-black text-white">نقشه‌ی مهارت‌ها</h2>
+                  <p className="text-xs text-[#F3F4F6]/70">نمایش بصری مهارت‌هایی که کاربر یاد گرفته و مباحثی که هنوز نیاز به تمرین دارن.</p>
                 </div>
               </div>
               <span className="text-xs font-bold text-[#F3F4F6]">۶ مهارت تایید شده</span>
+            </div>
+
+            {/* Visual Skill Map Tree & Practice Items */}
+            <div className="p-4 rounded-2xl bg-[#1E1B4B]/90 border border-[#6366F1]/40 space-y-4">
+              <div className="flex items-center justify-between text-xs text-[#F3F4F6]/80 font-bold border-b border-[#6366F1]/30 pb-3">
+                <span>دسته‌بندی مهارت</span>
+                <span>وضعیت تسلط و بازبینی</span>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#6366F1]/10 border border-[#6366F1]/30">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="text-sm font-bold text-white">اصول برنامه‌نویسی شیءگرا (#C)</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-lg">مسلط (۹۵٪)</span>
+                    <span className="text-xs text-[#F3F4F6]/70">تکمیل شده</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#6366F1]/10 border border-[#6366F1]/30">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="text-sm font-bold text-white">طراحی Web API و RESTful</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-lg">مسلط (۸۸٪)</span>
+                    <span className="text-xs text-[#F3F4F6]/70">تکمیل شده</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span className="text-sm font-bold text-white">مدیریت تراکنش‌ها و Entity Framework</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg">نیاز به تمرین بیشتر (۶۲٪)</span>
+                    <button onClick={onOpenAiChat} className="text-xs bg-[#6366F1] hover:bg-[#6366F1]/90 text-white px-3 py-1 rounded-lg transition font-bold shadow">شروع تمرین مبحث ضعیف</button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span className="text-sm font-bold text-white">الگوهای طراحی (Design Patterns)</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg">نیازمند بازبینی (۵۴٪)</span>
+                    <button onClick={onOpenAiChat} className="text-xs bg-[#6366F1] hover:bg-[#6366F1]/90 text-white px-3 py-1 rounded-lg transition font-bold shadow">شروع تمرین مبحث ضعیف</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -258,9 +311,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ user = {}, courses = [], o
                 { name: 'زبان برنامه‌نویسی #C', level: 'پیشرفته (۹۲٪)', icon: '💻' },
                 { name: 'ASP.NET Core API', level: 'متوسط (۸۵٪)', icon: '⚙️' },
                 { name: 'پایگاه داده SQL Server', level: 'پیشرفته (۹۰٪)', icon: '🗄️' },
-                { name: 'معماری میکروسرویس', level: 'متوسط (۷۸٪)', icon: '🧩' },
-                { name: 'کنترل نسخه Git & GitHub', level: 'پیشرفته (۹۵٪)', icon: '🌿' },
-                { name: 'هوش مصنوعی و Prompting', level: 'متوسط (۸۸٪)', icon: '🤖' },
               ].map((skill, idx) => (
                 <div key={idx} className="p-4 rounded-2xl bg-[#1E1B4B]/80 border border-[#6366F1]/30 hover:border-[#6366F1] transition space-y-3 shadow-md">
                   <div className="flex items-center justify-between">

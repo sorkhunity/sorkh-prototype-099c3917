@@ -36,6 +36,18 @@ export interface AiChatMessage {
   errorExplanation?: string;
 }
 
+export type SkillStatus = 'mastered' | 'in_progress' | 'needs_practice';
+
+export interface SkillNode {
+  id: string;
+  title: string;
+  category: string;
+  status: SkillStatus;
+  level: number;
+  description: string;
+  recommendedAction: string;
+}
+
 export type UserProfile = {
   id: string;
   name: string;
@@ -57,8 +69,6 @@ export type UserProfile = {
   needsProfile?: boolean;
 };
 
-
-
 export const DEFAULT_USER: UserProfile = {
   id: 'user-default',
   name: 'علی رضایی',
@@ -70,5 +80,3 @@ export const DEFAULT_USER: UserProfile = {
   progressPercent: 68,
   streakDays: 5,
 };
-
-
