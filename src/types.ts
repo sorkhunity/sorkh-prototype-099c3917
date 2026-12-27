@@ -55,6 +55,17 @@ export interface AdaptivePlan {
   recommendation: string;
 }
 
+export interface UserProject {
+  id: string;
+  title: string;
+  description: string;
+  technologies: string[];
+  demoUrl?: string;
+  githubUrl?: string;
+  createdAt: string;
+  likesCount?: number;
+}
+
 export type UserProfile = {
   id: string;
   name: string;
