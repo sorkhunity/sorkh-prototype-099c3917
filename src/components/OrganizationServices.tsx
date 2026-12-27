@@ -99,49 +99,4 @@ export default function OrganizationServices({ business = "", className = "" }: 
   </>;
 }
 
-export function Footer() {
-  return (
-    <footer className="bg-[#131135] border-t border-[#6366F1]/20 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white font-bold">K</div>
-            <span className="text-xl font-bold text-white">kodevra<span className="text-[#6366F1]">.ai</span></span>
-          </div>
-          <p className="text-sm text-white/70 leading-relaxed">
-            پلتفرم هوشمند آموزش برنامه‌نویسی با دستیار هوش مصنوعی و محیط کدنویسی آنلاین.
-          </p>
-        </div>
-        <div>
-          <h4 className="font-bold text-white mb-4">دسترسی سریع</h4>
-          <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white transition">صفحه اصلی</a></li>
-            <li><a href="#" className="hover:text-white transition">کاتالوگ دوره‌ها</a></li>
-            <li><a href="#" className="hover:text-white transition">دستیار هوشمند</a></li>
-            <li><a href="#" className="hover:text-white transition">تعرفه‌ها</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-white mb-4">منابع و راهنما</h4>
-          <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white transition">مقالات آموزشی</a></li>
-            <li><a href="#" className="hover:text-white transition">سوالات متداول</a></li>
-            <li><a href="#" className="hover:text-white transition">قوانین و مقررات</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold text-white mb-4">ارتباط با پشتیبانی</h4>
-          <p className="text-sm text-white/70 mb-4">پشتیبانی آنلاین ۲۴ ساعته آماده پاسخگویی به سوالات شماست.</p>
-          <div className="flex items-center gap-2">
-            <OrganizationServices business="tech" className="bg-[#6366F1]/20 text-[#6366F1] border-[#6366F1]/40" />
-          </div>
-        </div>
-      </div>
-      <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-white/10 text-center text-xs text-white/50">
-        © تمامی حقوق برای kodevra.ai محفوظ است.
-      </div>
-    </footer>
-  );
-}
-
 export { OrganizationServices };

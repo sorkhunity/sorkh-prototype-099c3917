@@ -10,8 +10,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
 import { SorkhAccountCenter } from './components/SorkhAccountCenter';
 import { OrganizationRequestNotifications } from './components/OrganizationRequestPanel';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/OrganizationServices';
+import { Navbar, Footer } from './components/Navbar';
 import { COURSES, LESSONS } from './data/mockData';
 import { Course, Lesson } from './types';
 import { auth, db } from './lib/db';
@@ -261,7 +260,7 @@ export function App() {
         )}
 
         {activeTab === 'playground' && (
-          <CodePlayground />
+          <CodePlayground onBack={() => setActiveTab('dashboard')} />
         )}
 
         {activeTab === 'ai-assistant' && (
